@@ -19,7 +19,7 @@ HOT = {"bisnes", "project", "manager", "designer", "kontraktor", "kabinet", "pen
        "projek", "lokasi", "premis", "reply"}
 
 gen.CSS += r"""
-.ai { position: absolute; left: 40px; top: 236px; display: flex; align-items: center; gap: 6px; background: rgba(12,13,16,0.6); border-radius: 999px; padding: 4px 12px; font-weight: 600; font-size: 20px; letter-spacing: 0.06em; color: rgba(255,255,255,0.85); }
+.bl { top: 1440px !important; }
 .dm { position: absolute; left: 90px; right: 90px; top: 760px; background: #fff; color: #15171a; border-radius: 26px; padding: 22px 26px; box-shadow: 0 22px 60px rgba(0,0,0,0.45); }
 .dm-h { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 30px; }
 .dm-h i { width: 54px; height: 54px; border-radius: 50%; background: #f5c22e; display: flex; align-items: center; justify-content: center; font-style: normal; font-weight: 800; font-size: 24px; }
@@ -81,6 +81,7 @@ def build():
     c.trans(SCENES[0], "whip")
     c.glass("Realiti owner bisnes", ["Kejap call designer", "Kejap kejar kontraktor", "Tukang kabinet tak datang"], SCENES[0] + 0.1,
             T("kedai") - SCENES[0] - 0.15, top=300, at=[T("call"), T("kejar"), T("tukang")], icons=[("✕", "w")] * 3)
+    c.broll07(F + "br_9204.mp4", T("kejar") - 0.1, 2.1, 0.5)  # Drive: unfinished site
     c.stamp2("Kepala dah<br>pening!", T("kepala") - 0.1, SCENES[1] - T("kepala") + 0.05, top=560)
     c.sfx("error", T("kepala"), 0.2, dur=0.5)
 
@@ -91,11 +92,14 @@ def build():
                              ("Baru mula kerja", "Betul", T("baru"), True)], 17.55, T("kalau") - 0.05, icon="check")
     c.glass("Kalau tak", ["Kos naik", "Masa pun lari"], T("kalau"), SCENES[2] - T("kalau") - 0.05, top=300,
             at=[T("kos"), T("masa")], icons=[("↑", "w"), ("!", "w")])
+    c.broll07(F + "br_9202.mp4", T("kos") - 0.05, SCENES[2] - T("kos") - 0.05, 3.0)  # Drive: half-built partitions
 
     # Enoxin: one team, layout to handover
     c.trans(SCENES[2], "whip")
     c.headline("Kat Enoxin", 'KAMI <span class="g">URUSKAN</span>', SCENES[2] + 0.05, T("layout", 26) - SCENES[2] - 0.2, icon="wrench")
     c.journey(["Layout", "Design", "Renovation", "Siap"], [T("layout", 26), T("design"), T("renovation"), T("siap", 29)], T("awak"))
+    c.broll07(F + "br_1003.mp4", T("renovation") - 0.1, T("siap", 29) - T("renovation") + 0.05, 0.8)  # Drive: ceiling work
+    c.broll07(F + "br_klinik1.mp4", T("siap", 29) - 0.05, 2.0, 0.3, "Projek siap", icon="check")
     c.headline(None, 'SATU <span class="g">TEAM</span> SAHAJA', T("awak"), SCENES[3] - T("awak") - 0.05)
 
     # clinics: CKAPS
@@ -103,10 +107,14 @@ def build():
     c.rcard("Projek klinik", [("Bantu urusan CKAPS", "Ikut skop", T("bantu"), False),
                               ("Layout ikut garis panduan", "Dari awal", T("garis"), False),
                               ("Tak payah ubah balik", "Jimat", T("tak", 41.5), True)], SCENES[3] + 0.1, SCENES[4] - 0.05, icon="door")
+    c.broll07(F + "br_klinik2.mp4", T("bantu") - 0.15, 2.6, 1.6, "Klinik gigi · siap", icon="check")
+    c.broll07(F + "br_klinik1.mp4", T("garis") - 0.2, 2.3, 9.8, "Klinik estetik · siap", icon="check")
+    c.broll07(F + "br_klinik2.mp4", T("garis") + 2.1, SCENES[4] - T("garis") - 2.15, 9.3)
 
     # CTA
     c.trans(SCENES[4], "zoom")
     c.headline("Nak buka", 'KEDAI · OFIS · <span class="g">KLINIK?</span>', SCENES[4] + 0.1, 46.4 - SCENES[4] - 0.1, icon="star", top=1400)
+    c.broll07(F + "br_klinik1.mp4", SCENES[4] + 0.05, 46.4 - SCENES[4] - 0.05, 22.5)
     c.behind("PROJEK", 46.45, 2.5, F + "cut_projek.webm", kicker="DM saya")
     dm_card(c, 49.0, A - 0.1, 49.05, [("Lokasi", T("lokasi")), ("Jenis premis", T("jenis")), ("Bajet", T("bajet", 51))])
     c.headline(None, 'SAYA SENDIRI <span class="g">REPLY</span>', T("saya", 52), A - T("saya", 52) - 0.05, top=1400)

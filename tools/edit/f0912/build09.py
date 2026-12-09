@@ -74,9 +74,6 @@ def build():
     quiet = [(0.0, 2.2), (15.15, 17.55), (46.45, 48.95)]
     c.camera07([(T("pening"), 0.9), (T("naik"), 0.7), (T("satu"), 0.9), (T("balik"), 0.8)], quiet)
 
-    # small disclosure tag for the AI avatar
-    ai = c.uid("ai")
-    c.layers.append(f'<section id="{ai}" class="clip" data-start="0" data-duration="{A:.3f}" data-track-index="8"><div class="ai">Avatar AI</div></section>')
 
     # hook + pain
     c.behind("BISNES", 0.0, 2.2, F + "cut_bisnes.webm", kicker="Nak buka", outline=True)
@@ -112,6 +109,7 @@ def build():
     c.headline("Nak buka", 'KEDAI · OFIS · <span class="g">KLINIK?</span>', SCENES[4] + 0.1, 46.4 - SCENES[4] - 0.1, icon="star", top=1400)
     c.behind("PROJEK", 46.45, 2.5, F + "cut_projek.webm", kicker="DM saya")
     dm_card(c, 49.0, A - 0.1, 49.05, [("Lokasi", T("lokasi")), ("Jenis premis", T("jenis")), ("Bajet", T("bajet", 51))])
+    c.headline(None, 'SAYA SENDIRI <span class="g">REPLY</span>', T("saya", 52), A - T("saya", 52) - 0.05, top=1400)
 
     c.image(F + "last.jpg", A, END, zoom=(1.0, 1.06))
     c.end_card("Enoxin · Design & Build", 'DM<em>"PROJEK"</em>', "Kedai · Ofis · Klinik", "DM sekarang", A, END, logo=LOGO)

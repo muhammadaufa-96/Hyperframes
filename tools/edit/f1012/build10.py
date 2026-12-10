@@ -24,8 +24,8 @@ HOT = {"rm88,000", "ckaps", "kualiti", "pesakit", "dinding", "siling", "lantai",
        "lokasi", "saiz", "tinggi", "percaya", "klinik"}
 
 gen.CSS += r"""
-.bl { top: 1440px !important; }
-.slam { position: absolute; left: 0; right: 0; top: 1390px; text-align: center; }
+.bl { top: 1470px !important; }
+.slam { position: absolute; left: 0; right: 0; top: 1440px; text-align: center; }
 .slam b { display: inline-block; font-weight: 800; font-size: 150px; line-height: 1; text-transform: uppercase; color: #fff;
   text-shadow: 0 8px 0 rgba(0,0,0,0.35), 0 0 40px rgba(0,0,0,0.5); border-bottom: 14px solid #f5c22e; padding-bottom: 6px; }
 .wa { position: absolute; left: 90px; right: 90px; top: 760px; background: #fff; color: #15171a; border-radius: 26px; padding: 22px 26px; box-shadow: 0 22px 60px rgba(0,0,0,0.45); }
@@ -87,19 +87,18 @@ def build():
     c = V07("v1012-rm88k-ad", A + END)
     c.setup(A, {"segments": [{"clip": "ad", "out_in": 0.0}], "duration": A})
     c.aroll(F + "aroll.mp4", [(0.0, A, 0.0)])
-    quiet = [(0.0, 3.7), (26.5, 28.1), (38.65, 40.25)]
+    quiet = [(0.0, 3.7), (38.65, 40.25)]
     c.camera07([(T("percaya"), 0.8), (T("tinggi"), 0.6), (T("lari"), 0.8), (T("duit"), 0.8)], quiet)
 
     # hook: price + CKAPS
     c.behind("RM88K", 0.0, 3.65, F + "cut_hook.webm", kicker="Renovate 1 klinik", outline=True)
-    c.headline("Siap dengan", 'SUBMISSION <span class="g">CKAPS</span>', T("siap") - 0.05, T("doktor", 5) - T("siap") - 0.05, icon="check", top=1400)
-    c.headline(None, 'DOKTOR <span class="g">PERCAYA TAK?</span>', T("doktor", 5), T("ramai") - T("doktor", 5) - 0.05, top=1400)
-    c.stamp2("Ramai tak<br>percaya!", T("ramai"), T("sebab") - T("ramai"), top=1420)
-    c.headline("Quotation sebelum ni", 'JAUH LEBIH <span class="r">TINGGI</span>', T("sebab"), SCENES[0] - T("sebab") - 0.05, icon="star", top=1400)
+    c.headline("Siap dengan", 'SUBMISSION <span class="g">CKAPS</span>', T("siap") - 0.05, T("doktor", 5) - T("siap") - 0.05, icon="check", top=1440)
+    c.headline(None, 'DOKTOR <span class="g">PERCAYA TAK?</span>', T("doktor", 5), T("ramai") - T("doktor", 5) - 0.05, top=1440)
+    c.stamp2("Ramai tak<br>percaya!", T("ramai"), T("sebab") - T("ramai"), top=1450)
+    c.headline("Quotation sebelum ni", 'JAUH LEBIH <span class="r">TINGGI</span>', T("sebab"), SCENES[0] - T("sebab") - 0.05, icon="star", top=1440)
 
     # the secret: spend where it shows
-    c.trans(SCENES[0], "zoom")
-    c.headline("Rahsianya", 'BUKAN <span class="r">POTONG KUALITI</span>', SCENES[0] + 0.05, T("bajet") - SCENES[0] - 0.1, icon="star")
+    c.trans(SCENES[0], "wipe", "Rahsianya", "Bukan potong<br>kualiti")
     c.rcard("Bajet fokus pada", [("Apa pesakit nampak", None, T("pesakit"), False),
                                  ("Apa CKAPS check", "CKAPS", T("ckaps", 14), True)], T("bajet"), T("dinding") - 0.05, icon="check")
     # real Enoxin clinics on the four finishes
@@ -116,30 +115,32 @@ def build():
 
     # where budgets really run away
     c.trans(SCENES[1], "glitch")
-    c.headline("Bajet lari selalunya", 'BUKAN <span class="r">RENOVATION</span>', T("yang", 19), T("tapi") - T("yang", 19) - 0.05, icon="star", top=1400)
+    c.headline("Bajet lari selalunya", 'BUKAN <span class="r">RENOVATION</span>', T("yang", 19), T("tapi") - T("yang", 19) - 0.05, icon="star", top=1440)
+    for t in (T("lari"), T("inspection")):
+        c.js.append(f'tl.to("#acam", {{ keyframes: [{{ x: -22, rotation: -0.8 }}, {{ x: 18, rotation: 0.6 }}, {{ x: -10, rotation: -0.3 }}, {{ x: 0, rotation: 0 }}], duration: 0.36, ease: "none" }}, {t:.3f});')
+        c.sfx("impact-bass-2", t, 0.3, dur=0.7)
     c.glass("Punca sebenar", ["Layout ubah lepas inspection", "Kos submission tak masuk quotation"], T("tapi"),
-            SCENES[2] - T("tapi") - 0.05, top=1400, at=[T("layout"), T("kos")], icons=[("✕", "w")] * 2)
+            SCENES[2] - T("tapi") - 0.05, top=1440, at=[T("layout"), T("kos")], icons=[("✕", "w")] * 2)
 
     # Enoxin offer
-    c.trans(SCENES[2], "whip")
-    c.behind("ENOXIN", 26.5, 1.6, F + "cut_enoxin.webm", kicker="Kat")
-    c.rcard("Kat Enoxin", [("Layout ikut CKAPS", "Dari awal", T("layout", 27), False),
+    c.trans(SCENES[2], "wipe", "Kat Enoxin", "Klinik<br>A sampai Z")
+    c.rcard("Kat Enoxin", [("Layout ikut CKAPS", "Dari awal", 27.6, False),
                            ("Submission kami urus", "Ikut skop", T("submission", 28.5), False),
                            ("All in A sampai Z", "No hidden charge", T("all"), False),
                            ("Tak lepas compliance", "Duit dipulangkan", T("tak", 31.9), True)],
-            T("layout", 27) - 0.05, T("doktor", 33.9) - 0.05, icon="check", top=1380)
+            27.55, T("doktor", 33.9) - 0.05, icon="check", top=1430)
 
     # qualify + CTA
     c.glass("Doktor dah ada?", ["Shoplot, nak cepat buka", "Bajet", "Tengah compare harga", "Tak sempat survey"],
-            T("doktor", 33.9), 38.6 - T("doktor", 33.9), top=1380,
+            T("doktor", 33.9), 38.6 - T("doktor", 33.9), top=1430,
             at=[T("shoplot"), T("bajet", 35.5), T("compare"), T("sempat")], icons=[("✓", "")] * 4)
     c.behind("WHATSAPP", 38.65, 1.6, F + "cut_wa.webm", kicker="Terus")
     wa_card(c, 40.25, A - 0.1, 40.3, [("Lokasi", T("lokasi")), ("Saiz shoplot", T("saiz"))])
-    c.headline("Saya tunjuk", 'APA <span class="g">RM88K</span> BOLEH DAPAT', T("saya", 41), A - T("saya", 41) - 0.05, icon="star", top=1400)
+    c.headline("Saya tunjuk", 'APA <span class="g">RM88K</span> BOLEH DAPAT', T("saya", 41), A - T("saya", 41) - 0.05, icon="star", top=1440)
 
     c.image(F + "last.jpg", A, END, zoom=(1.0, 1.06))
     c.end_card("Enoxin · Klinik A to Z", 'WhatsApp<em>Enoxin</em>', "Hantar lokasi & saiz shoplot", "WhatsApp sekarang", A, END, logo=LOGO)
-    c.captions_ref(ws, HOT, hide=[(A, A + END)])
+    c.captions_box(ws, HOT, hide=[(A, A + END)])
     c.write("/home/user/Hyperframes/compositions/v1012-rm88k-ad.html", "10/12: Enoxin RM88K clinic ad (avatar)")
 
 

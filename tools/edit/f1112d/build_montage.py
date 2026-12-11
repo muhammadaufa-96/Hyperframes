@@ -39,7 +39,7 @@ def build(music=None):
     c.chip("Custom · A to Z", t_last + 1.0, SHOTS[-1][2] - 1.2, x=70, y=1380, yellow=True)
     c.end_card("bangfasz", 'Follow<em>for more</em>', "Renovation · Business · Life", "+ Follow bangfasz", A, END, logo=None)
     if music:
-        c.music(music, 0.0, A + END, vol=0.45, fade=1.5)
+        c.music(music, 0.0, A + END, vol=0.35, fade=1.5)
     c.write(f"/home/user/Hyperframes/compositions/{CID}.html", "11/12: Montaj tukang, siapa yang buat semua ni")
 
 

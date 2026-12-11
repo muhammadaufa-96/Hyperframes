@@ -57,16 +57,16 @@ gen.CSS += r"""
 .sc-row div { width: 80px; height: 96px; border-radius: 14px; background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 44px; color: #fff; }
 
 .ab { position: absolute; left: 0; right: 0; top: 290px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.ab-t { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 108px; line-height: 1; text-transform: uppercase; color: #fff; text-shadow: 0 6px 0 rgba(0,0,0,0.35), 0 0 30px rgba(0,0,0,0.6); }
+.ab-t { display: flex; align-items: center; gap: 30px; font-weight: 800; font-size: 108px; line-height: 1; text-transform: uppercase; color: #fff; text-shadow: 0 6px 0 rgba(0,0,0,0.35), 0 0 30px rgba(0,0,0,0.6); }
 .ab-t .z { color: #f5c22e; }
 .ab-s { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; max-width: 960px; }
 .ab-s span { font-weight: 800; font-size: 32px; text-transform: uppercase; color: #15171a; background: #fff; border-radius: 12px; padding: 6px 16px; }
 .ab-s span.y { background: #f5c22e; }
 
-.mt { position: absolute; left: 0; right: 0; display: flex; justify-content: center; }
-.mt div { display: flex; align-items: center; gap: 14px; background: rgba(14,16,20,0.86); border-left: 8px solid #f5c22e; border-radius: 14px; padding: 12px 28px 12px 16px; font-weight: 800; font-size: 50px; text-transform: uppercase; color: #fff; box-shadow: 0 16px 40px rgba(0,0,0,0.45); }
-.mt .ico { width: 56px; height: 56px; color: #f5c22e; }
-.mt small { font-weight: 800; font-size: 30px; color: #15171a; background: #f5c22e; border-radius: 8px; padding: 2px 10px; }
+.mtg { position: absolute; left: 0; right: 0; display: flex; justify-content: center; }
+.mtg div { display: flex; align-items: center; gap: 14px; background: rgba(14,16,20,0.86); border-left: 8px solid #f5c22e; border-radius: 14px; padding: 12px 28px 12px 16px; font-weight: 800; font-size: 50px; text-transform: uppercase; color: #fff; box-shadow: 0 16px 40px rgba(0,0,0,0.45); }
+.mtg .ico { width: 56px; height: 56px; color: #f5c22e; }
+.mtg small { font-weight: 800; font-size: 30px; color: #15171a; background: #f5c22e; border-radius: 8px; padding: 2px 10px; }
 """
 
 
@@ -122,7 +122,7 @@ class V12(V21):
         m = self.uid("mt")
         sm = f"<small>{esc(small)}</small>" if small else ""
         self.layers.append(f'<section id="{m}" class="clip" data-start="{start:.3f}" data-duration="{dur:.3f}" data-track-index="7">'
-                           f'<div class="mt" style="top:{top}px"><div id="{m}b">{self.ico(icon)}{esc(text)}{sm}</div></div></section>')
+                           f'<div class="mtg" style="top:{top}px"><div id="{m}b">{self.ico(icon)}{esc(text)}{sm}</div></div></section>')
         J = self.js.append
         J(f'tl.fromTo("#{m}b", {{ x: -700, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.4, ease: "expo.out" }}, {start:.3f});')
         J(f'tl.fromTo("#{m}b .ico", {{ rotation: -60, scale: 0 }}, {{ rotation: 0, scale: 1, duration: 0.35, ease: "back.out(3)" }}, {start + 0.15:.3f});')

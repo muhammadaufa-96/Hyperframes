@@ -23,6 +23,19 @@ ITEMS = [("site", "Site assessment"), ("layout", "Layout ikut CKAPS"), ("submiss
          ("partition", "Partition"), ("siling", "Siling"), ("lantai", "Lantai"), ("lampu", "Lampu & aircon"),
          ("signage", "Signage"), ("sampai", "Sampai handover")]
 
+F7 = "../assets/footage/f0712/"
+F9 = "../assets/footage/f0912/"
+# real Enoxin site / handover footage (Drive) for each included item
+SITE = [(F7 + "broll_7490.mp4", 0.3),     # site assessment: existing premises
+        (F7 + "broll_7349.mp4", 0.5),     # layout: marking out on the floor
+        (F9 + "br_9202.mp4", 3.0),        # submission: compliant partitions, fire extinguisher
+        (F9 + "br_9205.mp4", 0.3),        # partition boards going up
+        (F9 + "br_9209.mp4", 5.8),        # ceiling framing
+        (F9 + "br_klinik1.mp4", 13.4),    # finished floor
+        (F9 + "br_klinik1.mp4", 3.4),     # cove light + aircon
+        (F9 + "br_klinik2.mp4", 1.8),     # reception signage
+        (F9 + "br_klinik1.mp4", 20.0)]    # handover: finished waiting area
+
 gen.CSS += r"""
 .it { position: absolute; left: 0; right: 0; top: 1400px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .it-k { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 32px; letter-spacing: 0.1em; color: #15171a; background: #f5c22e; border-radius: 999px; padding: 6px 20px 6px 8px; }
@@ -63,12 +76,15 @@ def build():
     for i, (tok, label) in enumerate(ITEMS):
         end = starts[i + 1] if i + 1 < len(ITEMS) else T("banyak") - 0.05
         item(c, i + 1, len(ITEMS), label, starts[i], end - starts[i])
+        src, ms = SITE[i]
+        c.broll(src, starts[i], end - starts[i], media_start=ms, zoom=(1.0, 1.08), track=1)
 
     # the cheap-quote trap
     c.headline("Banyak quotation", 'NAMPAK <span class="g">MURAH</span>', T("banyak"), T("tapi") - T("banyak") - 0.05, icon="star", top=1440)
     c.trans(SCENES[1], "glitch")
     c.glass("Tapi", ["Submission CKAPS tak masuk", "M&E charge lain"], T("tapi"), T("bila") - T("tapi") - 0.05, top=1430,
             at=[T("submission", 19), T("me")], icons=[("✕", "w")] * 2)
+    c.broll07(F9 + "br_9207.mp4", T("bila") - 0.05, SCENES[2] - T("bila") - 0.4, 0.8)  # rework on site
     c.stamp2("Bajet lari<br>jauh!", T("bila"), SCENES[2] - 0.45 - T("bila"), top=1450)
     b10b.shake(c, T("lari"))
 

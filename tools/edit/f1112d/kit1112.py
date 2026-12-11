@@ -70,13 +70,44 @@ gen.CSS += r"""
 """
 
 
+def tmap(w):
+    """v1 A-roll time -> current A-roll time (after the second-pass DROPS). Times inside a drop land on the join."""
+    import os
+    p1 = f"{W}/edit/segs_{w}_v1.json"
+    if not os.path.exists(p1):
+        f = lambda t: t
+        f.dropped = lambda t: False
+        return f
+    v1 = json.load(open(p1))["segments"]; nw = json.load(open(f"{W}/edit/segs_{w}.json"))["segments"]
+
+    def src(t):
+        s = next((x for x in v1 if x["out_in"] - 1e-6 <= t < x["out_out"]), v1[-1] if t >= v1[-1]["out_out"] else v1[0])
+        return s["clip"], s["src_in"] + t - s["out_in"]
+
+    def f(t):
+        clip, st = src(t)
+        for x in nw:
+            if x["clip"] == clip and x["src_in"] - 0.02 <= st <= x["src_out"] + 0.02:
+                return round(x["out_in"] + max(0.0, st - x["src_in"]), 3)
+        nxt = sorted((x for x in nw if x["clip"] == clip and x["src_in"] > st), key=lambda x: x["src_in"])
+        return nxt[0]["out_in"] if nxt else nw[-1]["out_out"]
+
+    def dropped(t):
+        clip, st = src(t)
+        return not any(x["clip"] == clip and x["src_in"] - 0.02 <= st <= x["src_out"] + 0.02 for x in nw)
+    f.dropped = dropped
+    return f
+
+
 def load_words(w, fix, extra=(), side=True):
     out = []
+    M = tmap(w)
     for x in json.load(open(f"{W}/winA/{w}/words.json")):
         k = round(x["start"], 2)
         t = fix.get(k, x["text"]) if k in fix else x["text"]
-        if t is None:
+        if t is None or M.dropped(x["start"] + 0.04):
             continue
+        x = dict(x, start=M(x["start"]), end=M(x["end"]))
         if side:
             t = re.sub(r"(?i)\bside\b", "site", t)
         out.append([t, x["start"], x["end"]])

@@ -80,6 +80,35 @@ CUTS = {
 }
 
 
+# second pass: fillers/stutters found after the first assembly, in v1 A-roll time (edit/segs_<w>_v1.json)
+DROPS = {
+    "t": [(19.10, 20.71), (30.02, 30.78), (93.42, 94.77), (95.62, 96.28)],
+    "k": [(41.55, 42.96), (44.92, 45.95), (53.74, 53.88), (58.76, 59.60)],
+    "f": [(18.00, 18.96), (47.06, 47.70), (68.33, 69.80), (89.90, 91.08)],
+}
+
+
+def cut_list(w):
+    """CUTS[w] minus DROPS[w] (mapped to source time through the v1 assembly)."""
+    cuts = [list(c) for c in CUTS[w]]
+    if not DROPS.get(w):
+        return cuts
+    v1 = json.load(open(f"{W}/edit/segs_{w}_v1.json"))["segments"]
+    for a, b in DROPS[w]:
+        seg = next(x for x in v1 if x["out_in"] - 1e-6 <= a < x["out_out"])
+        assert b <= seg["out_out"] + 0.05, (w, a, b)
+        sa = seg["src_in"] + a - seg["out_in"]; sb = seg["src_in"] + b - seg["out_in"]
+        out = []
+        for c in cuts:
+            if c[0] == seg["clip"] and c[1] - 0.1 <= sa and sb <= c[2] + 0.1:
+                if sa - c[1] > 0.05: out.append([c[0], c[1], sa, c[3]])
+                if c[2] - sb > 0.05: out.append([c[0], sb, c[2], c[3] + " (cont)"])
+            else:
+                out.append(c)
+        cuts = out
+    return cuts
+
+
 def env(clip):
     b = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{W}/wav/{clip}_c16.wav", "-f", "s16le", "-"], capture_output=True).stdout
     a = np.frombuffer(b, np.int16).astype(np.float32)
@@ -88,7 +117,7 @@ def env(clip):
 
 def segs_for(w):
     E, segs, out = {}, [], 0.0
-    for clip, s, e, lab in CUTS[w]:
+    for clip, s, e, lab in cut_list(w):
         r = E.setdefault(clip, env(clip))
         def snap(t, rad=0.08):
             i0, i1 = max(0, int((t - rad) * 100)), min(len(r) - 1, int((t + rad) * 100))

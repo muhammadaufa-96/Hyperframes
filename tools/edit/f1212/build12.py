@@ -22,13 +22,13 @@ gen.CSS += r"""
 """
 
 
-def qcard(c, n, total, label, t, dur, sub=None):
+def qcard(c, n, total, label, t, dur, sub=None, mark="?"):
     """numbered question: chip '? 01 / 03', big white question, optional white sub chip."""
     s = c.uid("qc")
     fs = min(120, int(1700 / max(len(label), 1)))
     sb = f'<div class="qc-s" id="{s}s">{esc(sub)}</div>' if sub else ""
     c.layers.append(f'<section id="{s}" class="clip" data-start="{t:.3f}" data-duration="{dur:.3f}" data-track-index="7">'
-                    f'<div class="qc"><div class="qc-k" id="{s}k"><i>?</i>{n:02d} / {total:02d}</div>'
+                    f'<div class="qc"><div class="qc-k" id="{s}k"><i>{mark}</i>{n:02d} / {total:02d}</div>'
                     f'<div class="qc-w" id="{s}w" style="font-size:{fs}px">{esc(label)}</div>{sb}</div></section>')
     J = c.js.append
     J(f'tl.fromTo("#{s}k", {{ y: 16, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.2 }}, {t:.3f});')
@@ -173,5 +173,59 @@ def build_g():
            "12/12: Enoxin ad, money back kalau tak lepas CKAPS", cid)
 
 
+# ---------------------------------------------------------------- x: tenancy signed, clinic not open (express 30 days)
+def build_x():
+    cid, A = "v1212c-express-30-hari", 43.75
+    fix = {0.17: "Tenancy", 0.61: "dah", 6.26: "pula,", 7.31: "tak", 13.73: "CKAPS", 16.54: "Enoxin", 28.52: "Z, with",
+           28.86: "CKAPS", 32.58: "Dah", 33.65: "Dah", 38.75: "WhatsApp", 38.81: None, 38.96: "Enoxin"}
+    c, ws, T = start("x", cid, A, fix)
+    SC = [16.321, 21.621, 27.355, 32.655, 38.255]
+    c.camera07([(T("three"), 0.6), (T("same"), 0.7), (T("express"), 0.7), (T("location"), 0.6)])
+
+    # hook: rent running, clinic still closed
+    c.headline("Tenancy dah sign", 'RENT DAH <span class="r">JALAN</span>', 0.1, T("but") - 0.15, icon="clock", top=1440)
+    c.stamp2("Klinik belum<br>boleh buka!", T("but"), T("every") - T("but") - 0.1, top=1450)
+    b10b.shake(c, T("can't"))
+    c.glass("Setiap bulan delay", ["Rent jalan terus", "Pesakit tak masuk"], T("every") - 0.05, T("usually") - T("every") - 0.1,
+            top=1430, at=[T("rent", 5) - 0.05, T("patients") - 0.05], icons=[("✕", "w")] * 2)
+
+    # why it's slow: three things
+    c.headline("Biasanya lambat sebab", '3 <span class="g">PERKARA</span>', T("usually"), T("finding") - T("usually") - 0.05, icon="star", top=1440)
+    q = [T("finding"), T("waiting"), T("and", 13), SC[0]]
+    qcard(c, 1, 3, "Cari kontraktor", q[0] - 0.05, q[1] - q[0] - 0.05, mark="!")
+    qcard(c, 2, 3, "Tunggu layout", q[1] - 0.05, q[2] - q[1] - 0.05, mark="!")
+    qcard(c, 3, 3, "Submission CKAPS", q[2] - 0.05, q[3] - q[2] - 0.15, sub="Ulang-alik", mark="!")
+    b10b.shake(c, T("forth"))
+
+    # Enoxin: all three at once
+    c.trans(SC[0], "wipe", "Cara Enoxin", "Semua<br>serentak")
+    c.headline("Enoxin urus", 'SEMUA 3 <span class="g">SERENTAK</span>', T("enoxin") + 0.1, T("layout", 18) - T("enoxin") - 0.2, icon="check", top=1440)
+    c.glass("Dirancang bersama", ["Layout", "Submission CKAPS", "Renovation"], T("layout", 18) - 0.05, T("if") - T("layout", 18) - 0.05,
+            top=1430, at=[T("layout", 18) - 0.05, T("submission", 18.9) - 0.05, T("renovation") - 0.05], icons=[("✓", "")] * 3)
+
+    # express option
+    c.trans(SC[1], "zoom")
+    c.headline("Kejar masa?", 'EXPRESS <span class="g">OPTION</span>', T("if") + 0.1, T("siap") - T("if") - 0.15, icon="clock", top=1440)
+    c.headline("Express · ada extra charge", 'SIAP <span class="g">30 HARI</span>', T("siap") - 0.05, SC[2] - T("siap") - 0.05, icon="bolt", top=1440)
+
+    # package price
+    c.trans(SC[2], "whip")
+    c.headline("All in package · A to Z", 'DENGAN <span class="g">SUBMISSION</span>', T("all-in"), T("starting") - T("all-in") - 0.1, icon="check", top=1440)
+    b10b.price(c, "Bermula dari", T("starting") - 0.05, T("88000") - 0.05, SC[3] - 0.1)
+
+    # qualify + CTA
+    c.trans(SC[3], "zoom")
+    c.glass("Situasi korang?", ["Dah ada lot", "Dah ada bajet", "Tak sempat survey"], T("dah", 32) - 0.05, T("just") - T("dah", 32) - 0.05,
+            top=1430, at=[T("dah", 32) - 0.05, T("dah", 33.5) - 0.05, T("no", 34) - 0.05], icons=[("✓", "")] * 3)
+    c.headline("Senang je", 'HANTAR <span class="g">LOKASI</span>', T("just"), SC[4] - T("just") - 0.05, icon="check", top=1440)
+    wa_card(c, SC[4] + 0.05, A - 0.05, T("whatsapp"), "Hai Enoxin, ini lokasi kedai saya", [("Plan", T("plan") - 0.1), ("Harga", T("price") - 0.1)])
+    c.headline("Kami datang ke site", 'PLAN + <span class="g">HARGA</span>', T("we", 39) + 0.05, A - T("we", 39) - 0.1, icon="check", top=1440)
+
+    hot = {"tenancy", "rent", "running", "clinic", "open", "delay", "patients", "masuk", "three", "contractor", "layout", "ckaps",
+           "submission", "enoxin", "same", "time", "renovation", "together", "express", "siap", "30", "days", "extra", "charge",
+           "all-in", "z", "88000", "lot", "budget", "survey", "location", "whatsapp", "site", "plan", "price"}
+    finish(c, "x", A, ws, hot, [], "Hantar lokasi kedai", "12/12: Enoxin ad, tenancy dah sign tapi klinik belum buka", cid)
+
+
 if __name__ == "__main__":
-    {"c5": build_c5, "g": build_g}[sys.argv[1]]()
+    {"c5": build_c5, "g": build_g, "x": build_x}[sys.argv[1]]()

@@ -18,8 +18,8 @@ SEGS = [  # cut only on the clips' own shot changes (scdet); a shot may lose its
     ("d4", 0.000, 5.000, "enter"),      # hero entrance: the door bursts open, Enoxin walks in with the blueprints (kept whole, user's call)
     ("d4", 5.000, 9.967, "plan"),       # faces the ghost, plan glows - "Ikut garis panduan CKAPS"
     ("d4", 9.967, 11.100, "measure"),   # measures it
-    ("d4", 11.100, 13.200, "boom"),     # ghost explodes into paper (static reading tail dropped)
-    ("d3", 0.300, 2.267, "wake"),       # morning, she wakes up
+    ("d4", 11.100, 13.800, "boom"),     # ghost explodes into paper, paper settles (fade to black over the tail)
+    ("d3", 0.000, 2.267, "wake"),       # morning, she wakes up (fades in from black)
     ("d3", 2.267, 5.000, "doc"),        # the document, reads it, happy
     ("d3", 5.000, 6.933, "coffee"),     # he drinks coffee
     ("d3", 7.400, 10.133, "sweep"),     # sweeps the tiny ghost doll into the dustpan

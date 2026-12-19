@@ -19,6 +19,9 @@ k.gen.CSS += r"""
 .sy-t { margin-top: 16px; font-weight: 800; font-size: 92px; line-height: 1.02; text-transform: uppercase; color: #fff; text-shadow: 0 6px 26px rgba(0,0,0,0.75); }
 .sy-t .g { color: #f5c22e; }
 .sy-t span { display: inline-block; }
+/* night -> morning time skip */
+.tskip { position: absolute; inset: 0; background: #000; display: flex; align-items: center; justify-content: center; }
+.tskip span { font-weight: 800; font-size: 72px; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; }
 """
 
 
@@ -77,12 +80,20 @@ def build():
     story(c, "Semak semula", [("Ikut", False), ("saiz", False), ("bilik.", True)], T["plan"] + 0.1, 2.15)
     c.sfx("sparkle", src("plan", 5.0, 7.5), 0.4)
     c.sfx("impact-bass-2", bm + 0.15, 0.55)
-    story(c, "Masalah layout", [("Settle.", True)], bm + 0.35, T["wake"] - bm - 0.4, sfx=None)
+    story(c, "Masalah layout", [("Settle.", True)], bm + 0.35, T["wake"] - bm - 1.15, sfx=None)
 
-    # d3: next morning
-    c.trans(T["wake"], "whip")
+    # d3: next morning - slow fade through black with a time card, no whip
+    wk = T["wake"]
+    c.layers.append(f'<section id="tsk" class="clip" data-start="{wk - 0.75:.3f}" data-duration="1.75" data-track-index="8">'
+                    f'<div class="tskip" id="tskb"><span id="tskt">Esok pagi...</span></div></section>')
+    c.js.append(f'tl.fromTo("#tskb", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.5, ease: "power1.in" }}, {wk - 0.75:.3f});')
+    c.js.append(f'tl.fromTo("#tskt", {{ opacity: 0, y: 20 }}, {{ opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }}, {wk - 0.3:.3f});')
+    c.js.append(f'tl.to("#tskt", {{ opacity: 0, duration: 0.2 }}, {wk + 0.35:.3f});')
+    c.js.append(f'tl.to("#tskb", {{ opacity: 0, duration: 0.45, ease: "power1.out" }}, {wk + 0.5:.3f});')
+    c.sfx("whoosh-short", wk - 0.75, 0.2)
+    c.sfx("sparkle", wk + 0.45, 0.3)
     c.sfx("chime", dc + 1.0, 0.45)
-    story(c, "Esok pagi", [("Dokumen", False), ("lengkap.", True)], dc + 0.2, 2.5)
+    story(c, "Bangun-bangun", [("Dokumen", False), ("lengkap.", True)], dc + 0.2, 2.5)
     story(c, "Team Enoxin", [("Rilek", False), ("je.", True)], T["coffee"] + 0.1, 1.8)
     story(c, "Hantu layout?", [("Sapu", False), ("je.", True)], T["sweep"] + 0.2, 2.45)
     story(c, "Klinik baru", [("Layout", False), ("ikut", False), ("CKAPS.", True)], T["laugh"] + 0.1, 1.4)

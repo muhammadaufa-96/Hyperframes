@@ -16,3 +16,6 @@ Used in the 19/12 Enoxin story 3 ad ("Pemeriksa Paling Garang").
 - gs-reveal.mp3 — "Musical reveal" (#961). 19/12 story 6 ad ("Cari Kontraktor Sejati").
 - cheer.mp3 — "Small group cheer and applause" (#518). 19/12 story 6 ad ("Cari Kontraktor Sejati").
 - gs-happy.mp3 — "Game show happy timer" (#666). 19/12 story 6 ad ("Cari Kontraktor Sejati").
+- thunder.mp3 — "Strong close thunder explosion" (#1300). 19/12 story 7 ad ("Pinterest vs Bajet").
+- doorbell.mp3 — "Home standard ding dong" (#109). 19/12 story 7 ad ("Pinterest vs Bajet").
+- magic-whoosh.mp3 — "Magic sparkle whoosh" (#2350). 19/12 story 7 ad ("Pinterest vs Bajet").

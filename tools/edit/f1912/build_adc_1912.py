@@ -52,13 +52,13 @@ def build():
 
     # the story, sentence by sentence, each on the shot it describes
     # 0 .. 3.0: the contractor's line (subtitle below)
-    narr(c, "Dr. Nur bayar penuh pada *Bos Lan*. Percaya je.", 3.05, T["phone"] + 1.1)                         # grin with the envelope
-    narr(c, "Seminggu lepas, *Bos Lan* senyap. WhatsApp blue tick.", T["phone"] + 1.2, vn - 0.05)  # checks the phone
-    narr(c, "Rupanya *Bos Lan* dah lesap. Hilang macam halimunan.", vn + 0.15, T["ceiling"] - 0.05)  # fades into the wall
-    narr(c, "Bila dicari, *Bos Lan* panjat siling. Lari ikut atas.", T["ceiling"] + 0.2, T["search"] - 0.05)   # escapes through the ceiling
+    narr(c, "Dr. Nur bayar penuh pada Bos Lan. Percaya je.", 3.05, T["phone"] + 1.1)                         # grin with the envelope
+    narr(c, "Seminggu lepas, Bos Lan senyap. WhatsApp blue tick.", T["phone"] + 1.2, vn - 0.05)  # checks the phone
+    narr(c, "Rupanya Bos Lan dah lesap. Hilang macam halimunan.", vn + 0.15, T["ceiling"] - 0.05)  # fades into the wall
+    narr(c, "Bila dicari, Bos Lan panjat siling. Lari ikut atas.", T["ceiling"] + 0.2, T["search"] - 0.05)   # escapes through the ceiling
     narr(c, "Dr. Nur cari merata.", T["search"] + 0.1, T["plants"] - 0.05)                       # searching
-    narr(c, "*Bos Lan* menyorok belakang pokok.", T["plants"] + 0.1, T["wheelchair"] - 0.05)             # hides in the plants
-    narr(c, "Last-last, *Bos Lan* lari naik kerusi roda.", T["wheelchair"] + 0.1, rn - 0.05)                # wheelchair
+    narr(c, "Bos Lan menyorok belakang pokok.", T["plants"] + 0.1, T["wheelchair"] - 0.05)             # hides in the plants
+    narr(c, "Last-last, Bos Lan lari naik kerusi roda.", T["wheelchair"] + 0.1, rn - 0.05)                # wheelchair
     narr(c, "Site terbengkalai. Bumbung bocor.", rn + 0.12, rn + 2.25)                            # kneels in the leak
     narr(c, "Duit habis. Klinik tak siap.", rn + 2.35, T["clock"] - 0.08)                         # crying
     narr(c, "Sampailah Dr. Nur jumpa *Enoxin*.", T["clock"] + 0.15, T["handover"] - 0.05)        # the clock

@@ -1,6 +1,6 @@
 """19/12 commercial, story 1 - storytelling version ("Contractor lari"): same cut as build_ad1912.py (ad_aroll.mp4), told as one
 continuous written narration (no VO), one sentence at a time on the shot it describes; dialogue subtitles and scene SFX stay.
-Dr. Aina pays a contractor in full -> he vanishes, flees through the ceiling, hides, escapes -> site abandoned, she cries ->
+Dr. Nur pays the contractor Bos Lan (recurring series character) in full -> he vanishes, flees through the ceiling, hides, escapes -> site abandoned, she cries ->
 Bang Fasz from Enoxin finishes on time, handover, happy tears -> later something breaks, she calls "Enoxin!", he is there at once.
 usage: python3 -I build_adc_1912.py   (needs prep_ad.sh, then cut_ad1912.py: ad_aroll.mp4, last_ad.jpg, segs_ad.json)"""
 import re
@@ -52,19 +52,19 @@ def build():
 
     # the story, sentence by sentence, each on the shot it describes
     # 0 .. 3.0: the contractor's line (subtitle below)
-    narr(c, "Dr. Aina bayar penuh. Percaya je.", 3.05, T["phone"] + 1.1)                         # grin with the envelope
-    narr(c, "Seminggu lepas, call tak angkat. WhatsApp blue tick.", T["phone"] + 1.2, vn - 0.05)  # checks the phone
-    narr(c, "Rupanya contractor tu dah lesap. Hilang macam halimunan.", vn + 0.15, T["ceiling"] - 0.05)  # fades into the wall
-    narr(c, "Bila dicari, dia panjat siling. Lari ikut atas.", T["ceiling"] + 0.2, T["search"] - 0.05)   # escapes through the ceiling
-    narr(c, "Dr. Aina cari merata.", T["search"] + 0.1, T["plants"] - 0.05)                       # searching
-    narr(c, "Dia menyorok belakang pokok.", T["plants"] + 0.1, T["wheelchair"] - 0.05)             # hides in the plants
-    narr(c, "Last-last, lari naik kerusi roda.", T["wheelchair"] + 0.1, rn - 0.05)                # wheelchair
+    narr(c, "Dr. Nur bayar penuh pada *Bos Lan*. Percaya je.", 3.05, T["phone"] + 1.1)                         # grin with the envelope
+    narr(c, "Seminggu lepas, *Bos Lan* senyap. WhatsApp blue tick.", T["phone"] + 1.2, vn - 0.05)  # checks the phone
+    narr(c, "Rupanya *Bos Lan* dah lesap. Hilang macam halimunan.", vn + 0.15, T["ceiling"] - 0.05)  # fades into the wall
+    narr(c, "Bila dicari, *Bos Lan* panjat siling. Lari ikut atas.", T["ceiling"] + 0.2, T["search"] - 0.05)   # escapes through the ceiling
+    narr(c, "Dr. Nur cari merata.", T["search"] + 0.1, T["plants"] - 0.05)                       # searching
+    narr(c, "*Bos Lan* menyorok belakang pokok.", T["plants"] + 0.1, T["wheelchair"] - 0.05)             # hides in the plants
+    narr(c, "Last-last, *Bos Lan* lari naik kerusi roda.", T["wheelchair"] + 0.1, rn - 0.05)                # wheelchair
     narr(c, "Site terbengkalai. Bumbung bocor.", rn + 0.12, rn + 2.25)                            # kneels in the leak
     narr(c, "Duit habis. Klinik tak siap.", rn + 2.35, T["clock"] - 0.08)                         # crying
-    narr(c, "Sampailah Dr. Aina jumpa *Enoxin*.", T["clock"] + 0.15, T["handover"] - 0.05)        # the clock
+    narr(c, "Sampailah Dr. Nur jumpa *Enoxin*.", T["clock"] + 0.15, T["handover"] - 0.05)        # the clock
     narr(c, "*Bang Fasz* datang. Tepat pada masa.", T["handover"] + 0.15, T["handover"] + 2.65)   # walks in with the file
     narr(c, "Klinik siap ikut jadual. Dokumen lengkap.", T["handover"] + 2.75, rd - 0.05)         # hands it over
-    narr(c, "Dr. Aina baca satu-satu...", rd + 0.15, rd + 2.25)                                   # reads
+    narr(c, "Dr. Nur baca satu-satu...", rd + 0.15, rd + 2.25)                                   # reads
     narr(c, "Menangis lagi. Kali ni, menangis gembira.", rd + 2.35, rd + 4.85)                    # happy tears
     narr(c, "Akhirnya, klinik impian dia siap.", rd + 4.95, dk - 0.08)                            # looks up, he smiles
     narr(c, "Lepas klinik buka, ada lampu rosak.", dk + 0.12, d2(3.15))                           # stressed at the desk

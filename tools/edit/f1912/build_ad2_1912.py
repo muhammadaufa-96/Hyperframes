@@ -62,18 +62,18 @@ def build():
     c.trans(sc, "glitch")
     c.stamp2("Hantu<br>datang kacau!", sc + 0.3, 2.8, top=1450)
     c.sfx("glitch-2", sc + 0.3, 0.35)
-    story(c, "Bilik tak ikut saiz", [("Kena", False), ("buat", False), ("semula.", True)], T["chase"] + 0.2, 2.5)
-    story(c, "Tarikh buka", [("Makin", False), ("dekat.", True)], T["chase"] + 2.9, 2.1)
+    story(c, "Dah la borang kena reject", [("Hantu", False), ("pulak", False), ("kacau.", True)], T["chase"] + 0.2, 2.5)
+    story(c, "Nasib badan", [("Lari,", False), ("Doktor!", True)], T["chase"] + 2.9, 2.1)
     c.sfx("impact-bass-1", src("faint", 10.033, 12.45), 0.5)
-    story(c, "Doktor", [("Pengsan.", True)], T["faint"] + 0.2, T["enter"] - T["faint"] - 0.25, sfx=None)
+    story(c, "Terkejut punya pasal", [("Pengsan", False), ("terus.", True)], T["faint"] + 0.2, T["enter"] - T["faint"] - 0.25, sfx=None)
 
     # d4: Team Enoxin redoes the plan
     # hero entrance through the door - no title card, the footage carries it
     c.sfx("riser", T["enter"] - 1.1, 0.35)
     c.sfx("impact-bass-2", T["enter"] + 0.02, 0.6)
     c.sfx("whoosh-cinematic", T["enter"] + 0.05, 0.4)
-    story(c, "Tiba-tiba", [("Enoxin", True), ("datang.", False)], T["enter"] + 0.6, 2.4, sfx=None)
-    story(c, "Penyelamat", [("Sampai", False), ("dah.", True)], T["enter"] + 3.1, 1.85)
+    story(c, "Tiba-tiba", [("Bang", False), ("Fasz", True), ("datang.", False)], T["enter"] + 0.6, 2.4, sfx=None)
+    story(c, "Team Enoxin", [("Datang", False), ("selamatkan.", True)], T["enter"] + 3.1, 1.85)
     story(c, "Semak semula", [("Ikut", False), ("saiz", False), ("bilik.", True)], T["plan"] + 0.1, 2.15)
     c.sfx("sparkle", src("plan", 5.0, 7.5), 0.4)
     c.sfx("impact-bass-2", bm + 0.15, 0.55)

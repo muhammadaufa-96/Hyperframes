@@ -1,5 +1,5 @@
 """19/12 commercial: four Higgsfield story clips joined (c4 contractor takes the money and vanishes -> c3 runs, site leaks,
-doctor cries -> c2 Team Enoxin arrives -> c1 on-time handover, happy tears) with story text, transitions, SFX and an Enoxin end card.
+doctor cries -> c1 Team Enoxin takes over, on-time handover, happy tears -> c2 aftercare: she calls Enoxin, he comes at once) with story text, transitions, SFX and an Enoxin end card.
 Native clip audio kept (loudness-matched); no music in the draft.
 usage: python3 -I build_ad1912.py   (needs prep_ad.sh, then cut_ad1912.py: ad_aroll.mp4, last_ad.jpg, segs_ad.json)"""
 import sys
@@ -64,31 +64,34 @@ def build():
     story(c, "Kena cari", [("Lari", False), ("lagi.", True)], T["wheelchair"] + 0.1, 2.4)
     c.sfx("impact-bass-1", rn, 0.5)
     story(c, "Site terbengkalai", [("Bocor.", False), ("Duit", True), ("habis.", True)], rn + 0.1, 2.3, sfx=None)
-    story(c, "Klinik tak siap", [("Rugi", False), ("masa.", True), ("Rugi", False), ("duit.", True)], rn + 2.5, T["desk"] - rn - 2.55)
+    story(c, "Klinik tak siap", [("Rugi", False), ("masa.", True), ("Rugi", False), ("duit.", True)], rn + 2.5, T["clock"] - rn - 2.55)
 
-    # c2: one continuous take - the right people show up
-    c.trans(dk, "wipe", "Pengajaran dia", "Cari yang<br>ahli")
-    story(c, "Doktor masih stres", [("Cari", False), ("jalan", False), ("keluar.", True)], dk + 1.0, 2.3)
-    c.sfx("riser", dk + 2.6, 0.35)
-    c.mtag("Team Enoxin datang", dk + 3.5, 2.3, icon="hammer", top=1450)
-    story(c, "Kami ambil alih", [("Design.", False), ("Build.", False), ("CKAPS.", True)], dk + 6.0, 2.9)
-    story(c, "Satu team", [("Semua", False), ("settle.", True)], dk + 9.1, T["clock"] - dk - 9.15)
-
-    # c1: on time, handover, happy tears
-    c.trans(T["clock"], "whip")
-    c.sfx("click", T["clock"] + 0.2, 0.4)
-    story(c, "Tepat pada masa", [("Siap", False), ("ikut", True), ("jadual.", True)], T["clock"] + 0.1, 2.05)
-    story(c, "Serah projek", [("Ikut", False), ("tarikh.", True)], T["handover"] + 0.4, 2.5)
-    story(c, "Semua", [("Dokumen", False), ("lengkap.", True)], T["handover"] + 3.0, 2.45)
+    # c1: Team Enoxin takes over, done on time, handover, happy tears
+    c.trans(T["clock"], "wipe", "Lepas tu", "Team Enoxin<br>ambil alih")
+    c.sfx("click", T["clock"] + 1.0, 0.4)
+    story(c, "Siap", [("Ikut", False), ("jadual.", True)], T["handover"] + 0.3, 2.6)
+    story(c, "Serah projek", [("Dokumen", False), ("lengkap.", True)], T["handover"] + 3.0, 2.45)
     c.sfx("chime", rd + 2.0, 0.45)
     story(c, "Akhirnya", [("Klinik", False), ("siap.", True)], rd + 2.0, 2.45, sfx=None)
-    story(c, "Renovate klinik?", [("Pilih", False), ("ahli", True), ("dia.", True)], rd + 4.6, A - rd - 4.6)
+    story(c, "Doktor", [("Lega.", True)], rd + 4.6, dk - rd - 4.65)
+
+    # c2: aftercare, one continuous take - something breaks, she calls, he is there at once
+    c.trans(dk, "whip")
+    story(c, "Lepas klinik buka", [("Ada", False), ("rosak?", True)], dk + 0.15, 2.0)
+    c.sfx("riser", dk + 2.6, 0.35)
+    c.sfx("pop", dk + 3.4, 0.45)
+    c.mtag("Terus datang", dk + 3.45, 2.4, icon="hammer", top=1560)
+    story(c, "Panggil je", [("Kami", False), ("datang.", True)], dk + 6.0, 2.9)
+    story(c, "Lepas siap pun", [("Kami", False), ("jaga.", True)], dk + 9.1, 2.5)
+    story(c, "Renovate klinik?", [("Pilih", False), ("ahli", True), ("dia.", True)], dk + 11.75, A - dk - 11.75)
 
     # contractor's line as a subtitle
-    ws = [["Dua", 0.0, 0.5], ["minggu", 0.5, 1.4], ["siap,", 1.4, 2.4], ["Doktor!", 2.4, 3.0]]
+    d2 = lambda t: dk + (t - 1.0)   # c2 source time -> output time
+    ws = [["Dua", 0.0, 0.5], ["minggu", 0.5, 1.4], ["siap,", 1.4, 2.4], ["Doktor!", 2.4, 3.0],
+          ["Enoxin!", d2(3.21), d2(4.05)], ["Ya,", d2(5.2), d2(5.45)], ["Doktor.", d2(5.45), d2(6.4)]]
     c.image(F + "last_ad.jpg", A, END, zoom=(1.0, 1.06))
     c.end_card("Enoxin · Klinik A to Z", 'WhatsApp<em>Enoxin</em>', "Design & build klinik · CKAPS", "WhatsApp sekarang", A, END, logo=LOGO)
-    c.captions_box(ws, {"minggu", "siap"}, hide=[(3.05, A + END)])
+    c.captions_box(ws, {"minggu", "siap", "enoxin"}, hide=[(3.05, ws[4][1] - 0.05), (ws[6][2] + 0.1, A + END)])
     c.write(f"/home/user/Hyperframes/compositions/{cid}.html", "19/12 iklan: contractor lari -> Team Enoxin (draft)")
 
 

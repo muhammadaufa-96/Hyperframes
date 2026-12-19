@@ -1,5 +1,5 @@
 """19/12 commercial: tight cut of the four Higgsfield clips (f1912/ads/c1..c4.mp4) -> assets/footage/f1912/ad_aroll.mp4.
-Story order c4 c3 c2 c1; cuts land on natural shot changes; only the floor shot and transition frames are dropped.
+Story order c4 c3 c1 c2 (the user's order: takeover + handover third, the call-Enoxin aftercare last); cuts land on natural shot changes; only the floor shot and transition frames are dropped.
 Writes f1912/edit/segs_ad.json with each piece's output time.
 usage: python3 -I cut_ad1912.py"""
 import json, os, subprocess
@@ -16,10 +16,10 @@ SEGS = [  # cut only on the clips' own shot changes (scdet); continuous takes st
     ("c3", 5.600, 7.500, "plants"),     # hides in the plants
     ("c3", 7.500, 10.100, "wheelchair"),  # escapes in a wheelchair
     ("c3", 10.433, 15.000, "rain"),     # site leaking, doctor kneels, cries
-    ("c2", 1.000, 12.400, "desk"),      # one continuous take: stressed -> Team Enoxin arrives -> laughing
     ("c1", 0.300, 2.500, "clock"),      # 9 o'clock
     ("c1", 2.500, 8.000, "handover"),   # walks in, hands over the file
     ("c1", 8.000, 15.000, "read"),      # reads, happy tears, hugs the file, he smiles
+    ("c2", 1.000, 14.800, "desk"),      # aftercare, one continuous take: something broken, she calls "Enoxin!", he pops up at once, both laugh
 ]
 
 if __name__ == "__main__":

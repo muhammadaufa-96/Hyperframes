@@ -59,9 +59,9 @@ def build():
     c.sfx("impact-bass-2", gh + 1.2, 0.5)
 
     # d2: layout rejected, chased, faints
-    c.trans(sc, "glitch")
+    c.trans(sc, "whip")
     c.stamp2("Hantu<br>datang kacau!", sc + 0.3, 2.8, top=1450)
-    c.sfx("glitch-2", sc + 0.3, 0.35)
+    c.sfx("impact-bass-1", sc + 0.3, 0.45)
     story(c, "Dah la borang kena reject", [("Hantu", False), ("pulak", False), ("kacau.", True)], T["chase"] + 0.2, 2.5)
     story(c, "Nasib badan", [("Lari,", False), ("Doktor!", True)], T["chase"] + 2.9, 2.1)
     c.sfx("impact-bass-1", src("faint", 10.033, 12.45), 0.5)
@@ -96,6 +96,7 @@ def build():
     c.image(F + "last_ad2.jpg", A, END, zoom=(1.0, 1.06))
     c.end_card("Enoxin · Klinik A to Z", 'WhatsApp<em>Enoxin</em>', "Layout & design build klinik · CKAPS", "WhatsApp sekarang", A, END, logo=LOGO)
     c.captions_box(ws, {"cukup", "saiz", "ckaps"}, hide=[(0.0, ws[0][1] - 0.05), (ws[3][2] + 0.1, ws[4][1] - 0.05), (ws[7][2] + 0.1, A + END)])
+    c.layers = [l for l in c.layers if "sfx/glitch" not in l]   # user: no glitch / "bunyi rosak" sounds at all
     c.write(f"/home/user/Hyperframes/compositions/{cid}.html", "19/12 iklan 2: hantu layout -> Team Enoxin (draft)")
 
 

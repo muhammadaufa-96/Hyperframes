@@ -54,11 +54,11 @@ def build():
     story(c, "Klinik baru", [("Bayar", False), ("penuh.", True)], 3.05, T["phone"] - 3.1)
     c.sfx("notification", T["phone"] + 0.15, 0.4)
     story(c, "Seminggu lepas", [("Call", False), ("tak", False), ("angkat.", True)], T["phone"] + 0.2, 3.55, sfx=None)
-    c.sfx("glitch-1", vn + 0.25, 0.45)
+    c.sfx("whoosh-short", vn + 0.25, 0.35)
     c.stamp2("Contractor<br>hilang!", vn + 0.35, 2.3, top=1450)
 
     # c3: the run-away, the leaking site
-    c.trans(T["ceiling"], "glitch")
+    c.trans(T["ceiling"], "whip")
     story(c, "Contractor", [("Lari", True), ("ikut", False), ("siling.", False)], T["ceiling"] + 0.3, 3.6)
     story(c, "WhatsApp?", [("Blue", False), ("tick", False), ("je.", True)], T["search"] + 0.1, 3.35)
     story(c, "Kena cari", [("Lari", False), ("lagi.", True)], T["wheelchair"] + 0.1, 2.4)
@@ -92,6 +92,7 @@ def build():
     c.image(F + "last_ad.jpg", A, END, zoom=(1.0, 1.06))
     c.end_card("Enoxin · Klinik A to Z", 'WhatsApp<em>Enoxin</em>', "Design & build klinik · CKAPS", "WhatsApp sekarang", A, END, logo=LOGO)
     c.captions_box(ws, {"minggu", "siap", "enoxin"}, hide=[(3.05, ws[4][1] - 0.05), (ws[6][2] + 0.1, A + END)])
+    c.layers = [l for l in c.layers if "sfx/glitch" not in l]   # user: no glitch / "bunyi rosak" sounds at all
     c.write(f"/home/user/Hyperframes/compositions/{cid}.html", "19/12 iklan: contractor lari -> Team Enoxin (draft)")
 
 

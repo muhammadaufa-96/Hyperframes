@@ -1,5 +1,5 @@
-"""19/12 commercial, story 2 (hantu layout): d1 night before submitting the layout, a ghost says the rooms are too small ->
-d2 paper ghost with red X marks chases the doctor, she faints -> d4 Team Enoxin redoes the plan to CKAPS, the ghost explodes ->
+"""19/12 commercial, story 2 (hantu layout): d1 the form did not pass CKAPS, renovation already running, a ghost says the rooms are too small ->
+d2 paper ghost with red X marks chases the doctor, she faints -> d4 Enoxin bursts in through the door as the saviour, redoes the plan to CKAPS, the ghost explodes ->
 d3 next morning: documents complete, he sweeps the tiny ghost away, both laugh. Story text, SFX, transitions, Enoxin end card.
 Native clip audio kept (loudness-matched); no music in the draft.
 usage: python3 -I build_ad2_1912.py   (needs prep_ad2.sh, then cut_ad2_1912.py: ad2_aroll.mp4, last_ad2.jpg, segs_ad2.json)"""
@@ -50,12 +50,12 @@ def build():
     c.setup(A, segs)
     c.aroll(F + "ad2_aroll.mp4", [(0.0, A, 0.0)])
     c.shade(0, A)
-    c.camera21(punches=[(gh + 1.2, 1.0), (sc + 0.1, 0.8), (bm + 0.2, 0.8), (dc + 1.0, 0.8)], shakes=[sc + 0.3, bm + 0.25])
+    c.camera21(punches=[(gh + 1.2, 1.0), (sc + 0.1, 0.8), (T["enter"] + 0.05, 1.0), (bm + 0.2, 0.8), (dc + 1.0, 0.8)], shakes=[sc + 0.3, bm + 0.25])
 
     # d1: the night before, the ghost at the door
-    story(c, "Malam sebelum", [("Hantar", False), ("layout.", True)], 0.25, T["close"] + 1.2)
+    story(c, "Borang dah hantar", [("Tak", False), ("lepas", False), ("CKAPS.", True)], 0.25, T["close"] + 1.2)
     c.sfx("whoosh", T["wind"] + 0.1, 0.35)
-    story(c, "Tiba-tiba", [("Angin.", False), ("Sejuk.", True)], T["wind"] + 0.3, 3.9, sfx=None)
+    story(c, "Renovation dah jalan", [("Tiba-tiba...", True)], T["wind"] + 0.3, 3.9, sfx=None)
     c.sfx("impact-bass-2", gh + 1.2, 0.5)
 
     # d2: layout rejected, chased, faints
@@ -68,8 +68,12 @@ def build():
     story(c, "Doktor", [("Pengsan.", True)], T["faint"] + 0.2, T["enter"] - T["faint"] - 0.25, sfx=None)
 
     # d4: Team Enoxin redoes the plan
-    c.trans(T["enter"], "wipe", "Masuk", "Team<br>Enoxin")
-    c.mtag("Team Enoxin datang", T["enter"] + 1.0, 1.35, icon="hammer", top=1450)
+    # hero entrance through the door - no title card, the footage carries it
+    c.sfx("riser", T["enter"] - 1.1, 0.35)
+    c.sfx("impact-bass-2", T["enter"] + 0.02, 0.6)
+    c.sfx("whoosh-cinematic", T["enter"] + 0.05, 0.4)
+    story(c, "Tiba-tiba", [("Enoxin", True), ("datang.", False)], T["enter"] + 0.6, 2.4, sfx=None)
+    story(c, "Penyelamat", [("Sampai", False), ("dah.", True)], T["enter"] + 3.1, 1.85)
     story(c, "Semak semula", [("Ikut", False), ("saiz", False), ("bilik.", True)], T["plan"] + 0.1, 2.15)
     c.sfx("sparkle", src("plan", 5.0, 7.5), 0.4)
     c.sfx("impact-bass-2", bm + 0.15, 0.55)

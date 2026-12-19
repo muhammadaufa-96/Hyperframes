@@ -15,7 +15,7 @@ SEGS = [  # cut only on the clips' own shot changes (scdet); a shot may lose its
     ("d2", 1.400, 4.933, "scream"),     # screams (sink shot at the head dropped)
     ("d2", 4.933, 10.033, "chase"),     # paper ghost with red X marks chases her
     ("d2", 10.033, 13.600, "faint"),    # looks up, faints on the chairs (static tail dropped)
-    ("d4", 2.600, 5.000, "enter"),      # Enoxin guy walks in with the blueprints (long walk trimmed from the head)
+    ("d4", 0.000, 5.000, "enter"),      # hero entrance: the door bursts open, Enoxin walks in with the blueprints (kept whole, user's call)
     ("d4", 5.000, 9.967, "plan"),       # faces the ghost, plan glows - "Ikut garis panduan CKAPS"
     ("d4", 9.967, 11.100, "measure"),   # measures it
     ("d4", 11.100, 13.200, "boom"),     # ghost explodes into paper (static reading tail dropped)

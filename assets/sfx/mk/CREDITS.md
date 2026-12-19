@@ -7,3 +7,5 @@
 
 Used in the 19/12 Enoxin story 3 ad ("Pemeriksa Paling Garang").
 - record-scratch.mp3 — "Vinyl stop fast scratch" (#704). Used in the 19/12 story 4 ad ("Janji Pukul 9").
+- tape-rewind.mp3 — "Fast tape rewind cinematic transition" (#1092). Used in the 19/12 story 5 ad ("Cantik Luar Je").
+- whistle-fall.mp3 — "Short whistle fall" (#406). Bos Lan shrinking, 19/12 story 5 ad.

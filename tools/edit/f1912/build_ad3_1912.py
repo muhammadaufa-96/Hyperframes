@@ -21,7 +21,11 @@ k.gen.CSS += r"""
        line-height: 1.15; color: #fff;
        text-shadow: 0 0 2px #000, 4px 0 0 #000, -4px 0 0 #000, 0 4px 0 #000, 0 -4px 0 #000, 3px 3px 0 #000, -3px 3px 0 #000,
                     3px -3px 0 #000, -3px -3px 0 #000, 0 10px 26px rgba(0,0,0,0.55); }
-.cv { top: 1560px; }   /* dialogue captions below the faces and below the ring */
+.cv { top: 1640px; }   /* dialogue captions: small movie-style subtitles, low, below the faces and the ring (user) */
+.cv-p { background: none; padding: 0; max-width: 940px; }
+.cv .w { font-weight: 600; font-size: 40px; margin: 0 5px; color: #fff;
+         text-shadow: 0 0 3px rgba(0,0,0,0.95), 0 2px 4px rgba(0,0,0,0.9), 0 0 12px rgba(0,0,0,0.6); }
+.cv .w.hot { color: #fff; }
 .nv { position: absolute; inset: 0; background: #0f1d36; display: flex; flex-direction: column; align-items: center;
       justify-content: center; }
 .nv-l { width: 560px; height: auto; }
@@ -74,11 +78,15 @@ def build():
           ["Dah", src("kahwin", 5.75), src("kahwin", 6.05)], ["kahwin", src("kahwin", 6.05), src("kahwin", 6.50)],
           ["belum?", src("kahwin", 6.50), src("kahwin", 7.00)],
           ["Alaa...", src("ring", 11.67), src("ring", 13.2)]]
-    hot = {"sampai", "kahwin", "alaa"}
-    runs = ((0, 3), (3, 6), (6, 13), (13, 16), (16, 17))   # one caption run per sentence, so no box straddles two
-    for i, (a, b) in enumerate(runs):
+    # movie-style subtitles: one whole sentence per line, appears at once, ends where the next line starts
+    runs = ((0, 3), (3, 6), (6, 13), (13, 16), (16, 17))
+    for i, (r0, r1) in enumerate(runs):
+        st = ws[r0][1]
         nxt = ws[runs[i + 1][0]][1] if i + 1 < len(runs) else A
-        c.captions_box(ws[a:b], hot, hide=[(nxt - 0.03, nxt - 0.02)])   # a box ends where the next sentence starts
+        en = min(nxt - 0.02, ws[r1 - 1][2] + 0.6)
+        sid = c.uid("cv")
+        c.layers.append(f'<section id="{sid}" class="clip" data-start="{st:.3f}" data-duration="{en - st:.3f}" data-track-index="8">'
+                        f'<div class="cv"><div class="cv-p"><span class="w">{k.esc(" ".join(w[0] for w in ws[r0:r1]))}</span></div></div></section>')
 
     # end card: navy, white logo (its own tagline is the script's 'Renovate like corporate, price like DIY'), line after 0.5 s
     c.layers.append(f'<section id="nv" class="clip" data-start="{A:.3f}" data-duration="{END:.3f}" data-track-index="8">'

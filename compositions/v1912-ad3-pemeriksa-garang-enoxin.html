@@ -522,7 +522,11 @@ html, body { margin: 0; overflow: hidden; background: #0d0f12; }
        line-height: 1.15; color: #fff;
        text-shadow: 0 0 2px #000, 4px 0 0 #000, -4px 0 0 #000, 0 4px 0 #000, 0 -4px 0 #000, 3px 3px 0 #000, -3px 3px 0 #000,
                     3px -3px 0 #000, -3px -3px 0 #000, 0 10px 26px rgba(0,0,0,0.55); }
-.cv { top: 1560px; }   /* dialogue captions below the faces and below the ring */
+.cv { top: 1640px; }   /* dialogue captions: small movie-style subtitles, low, below the faces and the ring (user) */
+.cv-p { background: none; padding: 0; max-width: 940px; }
+.cv .w { font-weight: 600; font-size: 40px; margin: 0 5px; color: #fff;
+         text-shadow: 0 0 3px rgba(0,0,0,0.95), 0 2px 4px rgba(0,0,0,0.9), 0 0 12px rgba(0,0,0,0.6); }
+.cv .w.hot { color: #fff; }
 .nv { position: absolute; inset: 0; background: #0f1d36; display: flex; flex-direction: column; align-items: center;
       justify-content: center; }
 .nv-l { width: 560px; height: auto; }
@@ -545,59 +549,18 @@ html, body { margin: 0; overflow: hidden; background: #0d0f12; }
       <audio id="sfx9" src="../assets/sfx/mk/horror-drum.mp3" data-start="25.050" data-track-index="9" data-volume="0.75"></audio>
       <audio id="mu10" src="../assets/music/mixkit/mk_9.mp3" data-start="31.900" data-duration="15.400" data-media-start="0.250" data-track-index="10" data-volume="0.2"></audio>
       <audio id="sfx11" src="../assets/sfx/sparkle.mp3" data-start="39.000" data-track-index="9" data-volume="0.55"></audio>
-      <section id="cv12" class="clip" data-start="6.234" data-duration="2.000" data-track-index="8"><div class="cv"><div class="cv-p"><span class="w" id="cv12w0">Dia</span><span class="w" id="cv12w1">dah</span><span class="w hot" id="cv12w2">sampai.</span></div></div></section>
-      <section id="cv13" class="clip" data-start="31.930" data-duration="0.840" data-track-index="8"><div class="cv"><div class="cv-p"><span class="w" id="cv13w0">Siapa</span><span class="w" id="cv13w1">buat</span><span class="w" id="cv13w2">ni?</span></div></div></section>
-      <section id="cv14" class="clip" data-start="32.800" data-duration="0.790" data-track-index="8"><div class="cv"><div class="cv-p"><span class="w" id="cv14w0">Rumah</span><span class="w" id="cv14w1">mak</span><span class="w" id="cv14w2">pun</span><span class="w" id="cv14w3">nak</span></div></div></section>
-      <section id="cv15" class="clip" data-start="33.590" data-duration="1.030" data-track-index="8"><div class="cv"><div class="cv-p"><span class="w" id="cv15w0">buat</span><span class="w" id="cv15w1">macam</span><span class="w" id="cv15w2">ni.</span></div></div></section>
-      <section id="cv16" class="clip" data-start="34.650" data-duration="1.650" data-track-index="8"><div class="cv"><div class="cv-p"><span class="w" id="cv16w0">Dah</span><span class="w hot" id="cv16w1">kahwin</span><span class="w" id="cv16w2">belum?</span></div></div></section>
-      <section id="cv17" class="clip" data-start="40.570" data-duration="1.930" data-track-index="8"><div class="cv"><div class="cv-p"><span class="w hot" id="cv17w0">Alaa...</span></div></div></section>
+      <section id="cv12" class="clip" data-start="6.234" data-duration="2.200" data-track-index="8"><div class="cv"><div class="cv-p"><span class="w">Dia dah sampai.</span></div></div></section>
+      <section id="cv13" class="clip" data-start="31.930" data-duration="0.850" data-track-index="8"><div class="cv"><div class="cv-p"><span class="w">Siapa buat ni?</span></div></div></section>
+      <section id="cv14" class="clip" data-start="32.800" data-duration="1.830" data-track-index="8"><div class="cv"><div class="cv-p"><span class="w">Rumah mak pun nak buat macam ni.</span></div></div></section>
+      <section id="cv15" class="clip" data-start="34.650" data-duration="1.850" data-track-index="8"><div class="cv"><div class="cv-p"><span class="w">Dah kahwin belum?</span></div></div></section>
+      <section id="cv16" class="clip" data-start="40.570" data-duration="2.130" data-track-index="8"><div class="cv"><div class="cv-p"><span class="w">Alaa...</span></div></div></section>
       <section id="nv" class="clip" data-start="43.900" data-duration="3.400" data-track-index="8"><div class="nv" id="nvm"><img class="nv-l" id="nvl" src="../assets/brand/enoxin-logo-white.png" alt="Enoxin"><div class="nv-q" id="nvq">Lulus pemeriksaan<br>paling garang.</div></div></section>
-      <audio id="sfx18" src="../assets/sfx/chime.mp3" data-start="44.500" data-track-index="9" data-volume="0.4"></audio>
+      <audio id="sfx17" src="../assets/sfx/chime.mp3" data-start="44.500" data-track-index="9" data-volume="0.4"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#ttlb", { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 0.2);
       tl.to("#ttlb", { opacity: 0, duration: 0.3 }, 3.7);
-      tl.fromTo("#cv12 .cv-p", { scale: 0.86, y: 16 }, { scale: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 6.234);
-      tl.fromTo("#cv12w0", { opacity: 0.6, scale: 1 }, { opacity: 1, scale: 1.08, duration: 0.08 }, 6.234);
-      tl.to("#cv12w0", { scale: 1, duration: 0.12 }, 6.314);
-      tl.fromTo("#cv12w1", { opacity: 0.6, scale: 1 }, { opacity: 1, scale: 1.08, duration: 0.08 }, 6.484);
-      tl.to("#cv12w1", { scale: 1, duration: 0.12 }, 6.564);
-      tl.fromTo("#cv12w2", { opacity: 0.6, scale: 1 }, { opacity: 1, scale: 1.08, duration: 0.08 }, 6.734);
-      tl.to("#cv12w2", { scale: 1, duration: 0.12 }, 6.814);
-      tl.fromTo("#cv13 .cv-p", { scale: 0.86, y: 16 }, { scale: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 31.930);
-      tl.fromTo("#cv13w0", { opacity: 0.6, scale: 1 }, { opacity: 1, scale: 1.08, duration: 0.08 }, 31.930);
-      tl.to("#cv13w0", { scale: 1, duration: 0.12 }, 32.010);
-      tl.fromTo("#cv13w1", { opacity: 0.6, scale: 1 }, { opacity: 1, scale: 1.08, duration: 0.08 }, 32.290);
-      tl.to("#cv13w1", { scale: 1, duration: 0.12 }, 32.370);
-      tl.fromTo("#cv13w2", { opacity: 0.6, scale: 1 }, { opacity: 1, scale: 1.08, duration: 0.08 }, 32.420);
-      tl.to("#cv13w2", { scale: 1, duration: 0.12 }, 32.500);
-      tl.fromTo("#cv14 .cv-p", { scale: 0.86, y: 16 }, { scale: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 32.800);
-      tl.fromTo("#cv14w0", { opacity: 0.6, scale: 1 }, { opacity: 1, scale: 1.08, duration: 0.08 }, 32.800);
-      tl.to("#cv14w0", { scale: 1, duration: 0.12 }, 32.880);
-      tl.fromTo("#cv14w1", { opacity: 0.6, scale: 1 }, { opacity: 1, scale: 1.08, duration: 0.08 }, 33.080);
-      tl.to("#cv14w1", { scale: 1, duration: 0.12 }, 33.160);
-      tl.fromTo("#cv14w2", { opacity: 0.6, scale: 1 }, { opacity: 1, scale: 1.08, duration: 0.08 }, 33.250);
-      tl.to("#cv14w2", { scale: 1, duration: 0.12 }, 33.330);
-      tl.fromTo("#cv14w3", { opacity: 0.6, scale: 1 }, { opacity: 1, scale: 1.08, duration: 0.08 }, 33.460);
-      tl.to("#cv14w3", { scale: 1, duration: 0.12 }, 33.540);
-      tl.fromTo("#cv15 .cv-p", { scale: 0.86, y: 16 }, { scale: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 33.590);
-      tl.fromTo("#cv15w0", { opacity: 0.6, scale: 1 }, { opacity: 1, scale: 1.08, duration: 0.08 }, 33.590);
-      tl.to("#cv15w0", { scale: 1, duration: 0.12 }, 33.670);
-      tl.fromTo("#cv15w1", { opacity: 0.6, scale: 1 }, { opacity: 1, scale: 1.08, duration: 0.08 }, 33.820);
-      tl.to("#cv15w1", { scale: 1, duration: 0.12 }, 33.900);
-      tl.fromTo("#cv15w2", { opacity: 0.6, scale: 1 }, { opacity: 1, scale: 1.08, duration: 0.08 }, 34.100);
-      tl.to("#cv15w2", { scale: 1, duration: 0.12 }, 34.180);
-      tl.fromTo("#cv16 .cv-p", { scale: 0.86, y: 16 }, { scale: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 34.650);
-      tl.fromTo("#cv16w0", { opacity: 0.6, scale: 1 }, { opacity: 1, scale: 1.08, duration: 0.08 }, 34.650);
-      tl.to("#cv16w0", { scale: 1, duration: 0.12 }, 34.730);
-      tl.fromTo("#cv16w1", { opacity: 0.6, scale: 1 }, { opacity: 1, scale: 1.08, duration: 0.08 }, 34.950);
-      tl.to("#cv16w1", { scale: 1, duration: 0.12 }, 35.030);
-      tl.fromTo("#cv16w2", { opacity: 0.6, scale: 1 }, { opacity: 1, scale: 1.08, duration: 0.08 }, 35.400);
-      tl.to("#cv16w2", { scale: 1, duration: 0.12 }, 35.480);
-      tl.fromTo("#cv17 .cv-p", { scale: 0.86, y: 16 }, { scale: 1, y: 0, duration: 0.16, ease: "back.out(2)" }, 40.570);
-      tl.fromTo("#cv17w0", { opacity: 0.6, scale: 1 }, { opacity: 1, scale: 1.08, duration: 0.08 }, 40.570);
-      tl.to("#cv17w0", { scale: 1, duration: 0.12 }, 40.650);
       tl.fromTo("#nvm", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 43.900);
       tl.fromTo("#nvl", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }, 44.000);
       tl.fromTo("#nvq", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 44.500);

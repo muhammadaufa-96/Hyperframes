@@ -1,5 +1,5 @@
 """19/12 commercial, story 3 - "Pemeriksa Paling Garang" (built from the user's script, Skrip_Pemeriksa_Paling_Garang.md).
-Thai-ad comedy: horror tension played for laughs. Mak mertua arrives -> "Dia dah sampai." -> she inspects the new clinic,
+Thai-ad comedy: horror tension played for laughs. Dr. Nur's mother arrives (user: she is Mak Dr. Nur, not a mother-in-law) -> "Dia dah sampai." -> she inspects the new clinic,
 each check more absurd (dust, knock, spirit level, under the sink) -> big smile: "Siapa buat ni? Rumah mak pun nak buat
 macam ni." -> "Dah kahwin belum?" -> wedding ring -> "Alaa..." -> navy end card.
 Per the script: hard cuts, no transitions; one title on top for the first 4 s; dialogue captions only; nothing over the ring;
@@ -46,7 +46,7 @@ def build():
 
     # title, top centre, first 4 s only (script: no emoji, white with black outline)
     c.layers.append('<section id="ttl" class="clip" data-start="0.200" data-duration="3.800" data-track-index="7">'
-                    '<div class="ttl" id="ttlb">Mak mertua datang<br>check klinik baru</div></section>')
+                    '<div class="ttl" id="ttlb">Mak Dr. Nur datang<br>check klinik baru</div></section>')
     c.js.append('tl.fromTo("#ttlb", { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 0.2);')
     c.js.append('tl.to("#ttlb", { opacity: 0, duration: 0.3 }, 3.7);')
 

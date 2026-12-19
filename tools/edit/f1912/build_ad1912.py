@@ -46,38 +46,43 @@ def build():
     c.setup(A, segs)
     c.aroll(F + "ad_aroll.mp4", [(0.0, A, 0.0)])
     c.shade(0, A)
-    c.camera21(punches=[(7.0, 0.8), (18.4, 1.0), (23.1, 0.8), (33.6, 0.8)], shakes=[7.3, 17.4])
+    T = {g["beat"]: g["out_in"] for g in segs["segments"]}
+    dk, rn, vn, rd = T["desk"], T["rain"], T["vanish"], T["read"]
+    c.camera21(punches=[(vn + 0.3, 0.8), (rn + 0.05, 1.0), (dk + 3.5, 0.8), (rd + 2.0, 0.8)], shakes=[vn + 0.5, rn + 0.1])
 
     # c4: the deal, then he vanishes
-    story(c, "Klinik baru", [("Bayar", False), ("penuh.", True)], 3.05, 1.85)
-    c.sfx("notification", 4.95, 0.4)
-    story(c, "Seminggu lepas", [("Call", False), ("tak", False), ("angkat.", True)], 4.9, 1.6, sfx=None)
-    c.sfx("glitch-1", 6.95, 0.45)
-    c.stamp2("Contractor<br>hilang!", 7.3, 1.65, top=1450)
+    story(c, "Klinik baru", [("Bayar", False), ("penuh.", True)], 3.05, T["phone"] - 3.1)
+    c.sfx("notification", T["phone"] + 0.15, 0.4)
+    story(c, "Seminggu lepas", [("Call", False), ("tak", False), ("angkat.", True)], T["phone"] + 0.2, 3.55, sfx=None)
+    c.sfx("glitch-1", vn + 0.25, 0.45)
+    c.stamp2("Contractor<br>hilang!", vn + 0.35, 2.3, top=1450)
 
     # c3: the run-away, the leaking site
-    c.trans(9.0, "glitch")
-    story(c, "Contractor", [("Lari", True), ("ikut", False), ("siling.", False)], 9.2, 3.1)
-    story(c, "WhatsApp?", [("Blue", False), ("tick", False), ("je.", True)], 12.45, 2.6)
-    story(c, "Kena cari", [("Lari", False), ("lagi.", True)], 15.1, 2.15)
-    c.sfx("impact-bass-1", 17.3, 0.5)
-    story(c, "Site terbengkalai", [("Bocor.", False), ("Duit", True), ("habis.", True)], 17.35, 2.4, sfx=None)
+    c.trans(T["ceiling"], "glitch")
+    story(c, "Contractor", [("Lari", True), ("ikut", False), ("siling.", False)], T["ceiling"] + 0.3, 3.6)
+    story(c, "WhatsApp?", [("Blue", False), ("tick", False), ("je.", True)], T["search"] + 0.1, 3.35)
+    story(c, "Kena cari", [("Lari", False), ("lagi.", True)], T["wheelchair"] + 0.1, 2.4)
+    c.sfx("impact-bass-1", rn, 0.5)
+    story(c, "Site terbengkalai", [("Bocor.", False), ("Duit", True), ("habis.", True)], rn + 0.1, 2.3, sfx=None)
+    story(c, "Klinik tak siap", [("Rugi", False), ("masa.", True), ("Rugi", False), ("duit.", True)], rn + 2.5, T["desk"] - rn - 2.55)
 
-    # c2: the right people show up
-    c.trans(20.2, "wipe", "Pengajaran dia", "Cari yang<br>ahli")
-    story(c, "Doktor masih stres", [("Klinik", False), ("tak", True), ("siap.", True)], 21.2, 1.8)
-    c.sfx("riser", 22.2, 0.35)
-    c.mtag("Team Enoxin datang", 23.1, 1.85, icon="hammer", top=1450)
-    story(c, "Kami ambil alih", [("Design.", False), ("Build.", False), ("CKAPS.", True)], 24.95, 2.3)
+    # c2: one continuous take - the right people show up
+    c.trans(dk, "wipe", "Pengajaran dia", "Cari yang<br>ahli")
+    story(c, "Doktor masih stres", [("Cari", False), ("jalan", False), ("keluar.", True)], dk + 1.0, 2.3)
+    c.sfx("riser", dk + 2.6, 0.35)
+    c.mtag("Team Enoxin datang", dk + 3.5, 2.3, icon="hammer", top=1450)
+    story(c, "Kami ambil alih", [("Design.", False), ("Build.", False), ("CKAPS.", True)], dk + 6.0, 2.9)
+    story(c, "Satu team", [("Semua", False), ("settle.", True)], dk + 9.1, T["clock"] - dk - 9.15)
 
     # c1: on time, handover, happy tears
-    c.trans(27.3, "whip")
-    c.sfx("click", 27.5, 0.4)
-    story(c, "Tepat pada masa", [("Siap", False), ("ikut", True), ("jadual.", True)], 27.4, 1.6)
-    story(c, "Serah projek", [("Dokumen", False), ("lengkap.", True)], 29.6, 2.35)
-    c.sfx("chime", 33.6, 0.45)
-    story(c, "Akhirnya", [("Klinik", False), ("siap.", True)], 33.6, 1.95, sfx=None)
-    story(c, "Renovate klinik?", [("Pilih", False), ("ahli", True), ("dia.", True)], 35.7, A - 35.7)
+    c.trans(T["clock"], "whip")
+    c.sfx("click", T["clock"] + 0.2, 0.4)
+    story(c, "Tepat pada masa", [("Siap", False), ("ikut", True), ("jadual.", True)], T["clock"] + 0.1, 2.05)
+    story(c, "Serah projek", [("Ikut", False), ("tarikh.", True)], T["handover"] + 0.4, 2.5)
+    story(c, "Semua", [("Dokumen", False), ("lengkap.", True)], T["handover"] + 3.0, 2.45)
+    c.sfx("chime", rd + 2.0, 0.45)
+    story(c, "Akhirnya", [("Klinik", False), ("siap.", True)], rd + 2.0, 2.45, sfx=None)
+    story(c, "Renovate klinik?", [("Pilih", False), ("ahli", True), ("dia.", True)], rd + 4.6, A - rd - 4.6)
 
     # contractor's line as a subtitle
     ws = [["Dua", 0.0, 0.5], ["minggu", 0.5, 1.4], ["siap,", 1.4, 2.4], ["Doktor!", 2.4, 3.0]]

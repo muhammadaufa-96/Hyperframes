@@ -1,5 +1,5 @@
 """19/12 commercial: tight cut of the four Higgsfield clips (f1912/ads/c1..c4.mp4) -> assets/footage/f1912/ad_aroll.mp4.
-Story order c4 c3 c2 c1; only the moving / story beats are kept (no floor shots, no long static holds).
+Story order c4 c3 c2 c1; cuts land on natural shot changes; only the floor shot and transition frames are dropped.
 Writes f1912/edit/segs_ad.json with each piece's output time.
 usage: python3 -I cut_ad1912.py"""
 import json, os, subprocess
@@ -7,24 +7,19 @@ import json, os, subprocess
 W = "/home/user/Hyperframes/f1912"
 OUT = "/home/user/Hyperframes/assets/footage/f1912"
 # (clip, in, out, beat)
-SEGS = [
-    ("c4", 0.00, 3.60, "deal"),       # "Dua minggu siap, Doktor!" + grin with the envelope
-    ("c4", 6.00, 8.90, "phone"),      # doctor checks the phone
-    ("c4", 9.50, 12.00, "vanish"),    # contractor fades into the wall
-    ("c3", 0.20, 3.60, "ceiling"),    # peels off the wall, escapes through the ceiling
-    ("c3", 4.20, 5.30, "search"),     # doctor searching
-    ("c3", 5.60, 7.20, "plants"),     # hides in the plants
-    ("c3", 7.60, 9.80, "wheelchair"),  # escapes in a wheelchair
-    ("c3", 10.40, 11.50, "rain"),     # site leaking, doctor on her knees
-    ("c3", 13.10, 14.90, "cry"),      # close-up crying
-    ("c2", 1.40, 4.20, "stress"),     # stressed at the clinic desk
-    ("c2", 4.30, 7.00, "arrive"),     # Team Enoxin arrives with the toolbox
-    ("c2", 10.00, 11.60, "laugh"),    # both laughing
-    ("c1", 0.60, 2.30, "clock"),      # 9 o'clock
-    ("c1", 2.50, 5.50, "handover"),   # walks in, hands over the file
-    ("c1", 8.00, 9.60, "read"),       # she reads it
-    ("c1", 10.00, 12.00, "tears"),    # happy tears, hugs the file
-    ("c1", 12.60, 15.00, "smile"),    # looks up, he smiles to camera
+SEGS = [  # cut only on the clips' own shot changes (scdet); continuous takes stay whole
+    ("c4", 0.000, 4.500, "deal"),       # "Dua minggu siap, Doktor!" + grin with the envelope
+    ("c4", 5.933, 9.800, "phone"),      # doctor checks the phone (floor / feet shot 4.5-5.9 dropped)
+    ("c4", 10.000, 12.800, "vanish"),   # contractor fades into the wall
+    ("c3", 0.000, 4.000, "ceiling"),    # peels off the wall, escapes through the ceiling
+    ("c3", 4.000, 5.600, "search"),     # doctor searching
+    ("c3", 5.600, 7.500, "plants"),     # hides in the plants
+    ("c3", 7.500, 10.100, "wheelchair"),  # escapes in a wheelchair
+    ("c3", 10.433, 15.000, "rain"),     # site leaking, doctor kneels, cries
+    ("c2", 1.000, 12.400, "desk"),      # one continuous take: stressed -> Team Enoxin arrives -> laughing
+    ("c1", 0.300, 2.500, "clock"),      # 9 o'clock
+    ("c1", 2.500, 8.000, "handover"),   # walks in, hands over the file
+    ("c1", 8.000, 15.000, "read"),      # reads, happy tears, hugs the file, he smiles
 ]
 
 if __name__ == "__main__":

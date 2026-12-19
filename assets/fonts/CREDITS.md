@@ -1,0 +1,1 @@
+- cormorant-garamond-latin-500-italic.woff2 — Cormorant Garamond (SIL Open Font License 1.1), via @fontsource/cormorant-garamond 5.3.1. Used for the drama title in the 19/12 story 4 ad.

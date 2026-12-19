@@ -6,3 +6,4 @@
 - violin-note.mp3 — "Orchestral violin treble note" (#2279)
 
 Used in the 19/12 Enoxin story 3 ad ("Pemeriksa Paling Garang").
+- record-scratch.mp3 — "Vinyl stop fast scratch" (#704). Used in the 19/12 story 4 ad ("Janji Pukul 9").

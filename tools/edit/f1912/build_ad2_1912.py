@@ -60,8 +60,8 @@ def build():
 
     # d2: layout rejected, chased, faints
     c.trans(sc, "glitch")
-    c.stamp2("Layout<br>kena reject!", sc + 0.3, 2.8, top=1450)
-    c.sfx("error", sc + 0.3, 0.35)
+    c.stamp2("Hantu<br>datang kacau!", sc + 0.3, 2.8, top=1450)
+    c.sfx("glitch-2", sc + 0.3, 0.35)
     story(c, "Bilik tak ikut saiz", [("Kena", False), ("buat", False), ("semula.", True)], T["chase"] + 0.2, 2.5)
     story(c, "Tarikh buka", [("Makin", False), ("dekat.", True)], T["chase"] + 2.9, 2.1)
     c.sfx("impact-bass-1", src("faint", 10.033, 12.45), 0.5)

@@ -12,7 +12,7 @@ src = open("/home/user/Hyperframes/tools/edit/f0712/cover07.py").read()
 CSS = src.split('CSS = f"""')[1].split('"""')[0].replace("{{", "{").replace("}}", "}").replace("{GOLD}", "linear-gradient(180deg, #fff2c2 0%, #f5c22e 45%, #c98a12 100%)")
 
 V = {
-    "Contractor-lari": dict(f="x", word="BARAI", wtop=560, num="18/12", kick="Site check · Jalan Kebun",
+    "Contractor-lari": dict(f="x", word="BARAI", wtop=560, kick="Site check · Jalan Kebun",
                             title="Mangsa<br><em>contractor</em>", sub="Contractor lari, bocor, klien kena tanggung", proof=("b_x", "Siling bocor")),
 }
 
@@ -24,7 +24,7 @@ def page(v, ig):
             f'<img class="ph" src="file://{C}f_{v["f"]}.png">'
             f'<div class="word" style="top:{v["wtop"]}px"><span style="font-size:{size}px">{v["word"]}</span></div>'
             f'<img class="ph" src="file://{C}m_{v["f"]}.png">{proof}<div class="band"></div>'
-            f'<div class="txt"><span class="kk"><b>{v["num"]}</b>{v["kick"]}</span><div class="tt">{v["title"]}</div><div class="ss">{v["sub"]}</div></div>'
+            f'<div class="txt"><span class="kk">{"<b>" + v["num"] + "</b>" if v.get("num") else ""}{v["kick"]}</span><div class="tt">{v["title"]}</div><div class="ss">{v["sub"]}</div></div>'
             f"<img class='logo' src='file://{cv.LOGO}'></body></html>")
 
 

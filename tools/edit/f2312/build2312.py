@@ -147,7 +147,7 @@ def s():
         c.broll(F + "broll_tc.mp4", t + i * step, step, media_start=ms, zoom=(1.04, 1.1))
         c.sfx("click", t + i * step + 0.05, 0.5)
     c.trans(e, "whip")
-    c.comment_ask(e + 0.35, cut("like share") - 0.3, "Nak tengok Part 2", T("bawah", 50) - 0.1)
+    c.comment_ask(T("komen", 50) - 0.1, cut("like share") - 0.3, "Nak tengok Part 2", T("komen", 50) + 0.3)
     end = cut("like share")
     c.trans(end, "dip")
     c.cta(end + 0.3, A - 0.2, t_like=T("like"), t_share=T("share", end), t_follow=T("follow"), topics=[])

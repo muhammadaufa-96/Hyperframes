@@ -23,7 +23,8 @@ cu.CUTS["s"] = [
     (C, 0.80, 5.62, "HOOK: pemasangan pintu X-ray"), (C, 7.00, 7.48, "pintu"), (C, 8.05, 12.50, "X-ray, ketebalan dan berat berbeza"),
     (C, 13.08, 17.65, "sebab lead plumbum, elak radiasi"), (C, 19.66, 25.70, "spec 1: lebih 2.0mm"), (C, 26.30, 30.85, "spec 2: both sides"),
     (C, 31.47, 37.04, "spec 3: 1200mm"), (C, 45.60, 50.15, "this week handover Alor Setar"),
-    (C, 50.86, 55.80, "pintu sliding dah siap"), (C, 56.72, 61.08, "pun cun-cun, bahagian"), (C, 61.30, 65.70, "casting cun-cun"),
+    (C, 50.86, 55.80, "pintu sliding dah siap"), (C, 56.72, 61.08, "pun cun-cun, bahagian"), (C, 61.30, 67.10, "casting cun-cun, laci tutup sendiri"),
+    ("softclose", 0.0, 2.60, "soft close"),   # slow-mo close-up from softclose.sh
     (C, 74.77, 82.10, "komen Part 2, aku akan share"), (C, 82.95, 90.32, "like share follow"),
 ]
 cu.DROPS.clear()
@@ -56,7 +57,7 @@ def render(w, segs):
 
 
 if __name__ == "__main__":
-    for w in "ps":
+    for w in [x for x in sys.argv[1:] if x in "ps"] or "ps":
         segs, dur = frames(cu.segs_for(w)[0])
         json.dump({"segments": segs, "duration": dur}, open(f"{W}/edit/segs_{w}.json", "w"), indent=1)
         print(f"{w}: {len(segs)} pieces, {dur:.2f}s")

@@ -106,7 +106,7 @@ def s():
     c, A, ws = k.base("s", cid, {})
     sub(ws, "ada sebab apa sebab", "ada, sebab apa? Sebab"); sub(ws, "lip plumbum", "lead plumbum"); sub(ws, "lip plumbum", "lead plumbum")
     sub(ws, "spek", "spec"); sub(ws, "mesti kita balance dia", "mesti ketebalan dia"); sub(ws, "lip balm burn", "lead plumbum")
-    sub(ws, "rm1200", "1200mm"); sub(ws, "size ni this week", "size. This week"); sub(ws, "bagi kasteria pun", "bahagian casting pun")
+    sub(ws, "rm1200", "1200mm"); sub(ws, "size ni this week", "size. This week"); sub(ws, "bagi kasteria pun", "bahagian casting area pun")
     sub(ws, "part tu kita akan", "Part 2, aku akan")
     retime(ws, "memang", 37, 37.2, 37.95); retime(ws, "cun-cun", 38, 38.3, 38.95); retime(ws, "ini", 42, 45.3, 46.1)
     tidy(ws)
@@ -144,18 +144,18 @@ def s():
     c.pin2("Alor Setar", "Handover minggu ni", wk + 1.15, d0 - wk - 1.25, top=330)
     embed(c, "d", d0, 3.6, [(1.6, T("siap") + 0.35), (2.3, T("siap") + 1.05)])
     c.mtag("Pintu sliding", d0 + 3.65, 3.2, icon="door", top=330)
-    cas = cut("casting"); t = T("bahagian") - 0.05; e = cut("komen")
-    c.mtag("Kabinet casting area", cas + 0.1, e - cas - 0.25, icon="cabinet", top=330)
-    step = (e - t) / 4
-    for i, ms in enumerate((11.35, 15.3, 32.4, 35.4)):
-        c.broll(F + "broll_tc.mp4", t + i * step, step, media_start=ms, zoom=(1.04, 1.1))
-        c.sfx("click", t + i * step + 0.05, 0.5)
+    cas = cut("casting"); e = cut("komen")
+    c.mtag("Kabinet casting area", cas + 0.1, cut("soft close") - cas - 0.2, icon="cabinet", top=330)
+    # his own drawer shot runs uncut until it shuts by itself, then one slow-mo close-up of the soft close
+    sc = cut("soft close")
+    c.trans(sc, "zoom")
+    c.stamp2("Soft close", sc + 1.0, e - sc - 1.05, top=330, cls="g")
     c.trans(e, "whip")
     c.comment_ask(T("komen", 50) - 0.1, cut("like share") - 0.3, "Nak tengok Part 2", T("komen", 50) + 0.3)
     end = cut("like share")
     c.trans(end, "dip")
     c.cta(end + 0.3, A - 0.2, t_like=T("like"), t_share=T("share", end), t_follow=T("follow"), topics=[])
-    breaks("s", ws, ("X-ray", "casting", "pintu sliding"), [("pintu", 34.8), ("kita", 1.4), ("dia", 9.6), ("Sebab", 11), ("memang", 36), ("ini", 44), ("nanti", 50), ("aku", 53), ("and", 59), ("see", 60.5)])
+    breaks("s", ws, ("X-ray", "casting", "pintu sliding"), [("pintu", 34.8), ("kita", 1.4), ("dia", 9.6), ("Sebab", 11), ("memang", 36), ("ini", 44), ("nanti", 53), ("aku", 56.5), ("and", 62.8), ("see", 64.3)])
     hot = {"pemasangan", "pintu", "x-ray", "ketebalan", "berat", "berbeza", "lead", "plumbum", "radiasi", "pertama", "kedua", "ketiga", "20mm", "both", "sides",
            "sizing", "1200mm", "this", "week", "handover", "alor setar", "alorsetar", "sliding", "siap", "cun-cun", "casting", "komen", "part", "2", "like", "share", "follow"}
     k.finish(c, "s", A, ws, hot, "23/12: Pasang pintu X-ray, 3 syarat", cid)

@@ -148,8 +148,10 @@ def s():
     c.mtag("Kabinet casting area", cas + 0.1, cut("soft close") - cas - 0.2, icon="cabinet", top=330)
     # his own drawer shot runs uncut until it shuts by itself, then one slow-mo close-up of the soft close
     sc = cut("soft close")
-    c.trans(sc, "zoom")
-    c.stamp2("Soft close", sc + 1.0, e - sc - 1.05, top=330, cls="g")
+    n0 = len(c.layers); c.trans(sc, "zoom")
+    c.stamp2("Soft close", sc + 1.0, e - sc - 1.05, top=330, cls="g", shake=False)
+    c.layers[n0:] = [x for x in c.layers[n0:] if "impact-bass" not in x]      # a soft close has to sound soft: no bass hits
+    c.sfx("chime", sc + 0.75, 0.6)
     c.trans(e, "whip")
     c.comment_ask(T("komen", 50) - 0.1, cut("like share") - 0.3, "Nak tengok Part 2", T("komen", 50) + 0.3)
     end = cut("like share")

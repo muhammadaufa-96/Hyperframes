@@ -158,7 +158,7 @@ def cc(T=10.0):
     c.scene("Pintu X-ray", "3 syarat", prog + s1 + s2 + s3, T)
     for i, t in enumerate((0.3, 3.4, 6.6)):
         c.ft(f"#g{i}", "scaleX: 0, transformOrigin: '0% 50%'", "scaleX: 1", 0.4, t)
-    c.ft("#jl", "x: -150", "x: 0", 0.6, 0.6, "power3.inOut"); c.ft("#jr", "x: 150", "x: 0", 0.6, 0.6, "power3.inOut"); c.count("n1", 2.0, 1, 0.9, 1.0)
+    c.ft("#jl", "x: -150", "x: 0", 0.6, 0.6, "power3.inOut"); c.ft("#jr", "x: 150", "x: 0", 0.6, 0.6, "power3.inOut"); c.count("n1", 2.0, 1, 0.9, 1.0); c.ft("#n1", "opacity: 0", "opacity: 1", 0.15, 0.95)
     c.j('tl.to("#s1", { x: -1100, duration: 0.35, ease: "power3.in" }, 3.05);')
     c.ft("#s2g", "x: 1100", "x: 0", 0.4, 3.35); c.ft("#ll", "x: -260, opacity: 0", "x: 0, opacity: 1", 0.4, 4.1, "power4.in"); c.ft("#lr", "x: 260, opacity: 0", "x: 0, opacity: 1", 0.4, 4.6, "power4.in")
     for ids, t in (("#tl1,#al", 4.5), ("#tr1,#ar", 5.0)):

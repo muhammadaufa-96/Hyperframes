@@ -11,3 +11,6 @@ for c in 8110 8111 8159; do aud $c & done
 # crop hides the burned-in address/time stamp (top right)
 ffmpeg -nostdin -v error -y -i raw/TC_00025.MOV -map 0:v:0 -map 0:a:0 -vf "crop=iw*0.8:ih*0.8:iw*0.1:ih*0.2,scale=1080:1920:flags=lanczos,eq=contrast=1.08:saturation=1.12,unsharp=5:5:0.5,fps=30" -c:v libx264 -crf 17 -preset fast -pix_fmt yuv420p -c:a aac ../assets/footage/f2312/broll_tc.mp4
 echo prep done
+
+# hook b-roll for video 2: unused take of the install
+ffmpeg -nostdin -v error -y -ss 37.9 -t 3 -i sdr/8159.mp4 -an -c:v libx264 -crf 17 -preset fast -g 15 -pix_fmt yuv420p ../assets/footage/f2312/broll_hook.mp4

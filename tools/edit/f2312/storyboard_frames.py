@@ -1,0 +1,53 @@
+import sys,re,json,subprocess
+sys.path.insert(0,"/home/user/Hyperframes/tools/edit/f1112d")
+import kit1112 as k, gen
+from kit1112 import V12,ICON
+R="/home/user/Hyperframes/f2312/"
+def cap(c,txt,hot=(),css=""):
+    s="".join(f'<span class="w{" hot" if re.sub(r"[^\w-]","",w).lower() in hot else ""}">{w}</span>' for w in txt.split())
+    c.layers.append(f'<div class="cv" style="{css}"><div class="cv-p">{s}</div></div>')
+def m(name,img,fn,extra=""):
+    c=V12("x",10); c.layers.clear(); fn(c)
+    h="".join(l for l in c.layers if "<audio" not in l).replace('style="opacity:0"','')
+    open(R+f"m_{name}.html","w").write(f"<meta charset=utf-8><style>{gen.CSS}\nbody{{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Montserrat;color:#fff;background:#000}}.bg{{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}}section{{position:absolute;inset:0}}{extra}</style><img class=bg src='gr/{img}.jpg'>{h}")
+    return name
+L=[]
+def a(*x,**y): L.append(m(*x,**y))
+Q=("✓","")
+def f(c): c.hook21("Ini bukan pintu biasa","PINTU KALIS","RADIASI",0,3,icon="shield",sub="Custom dari kilang sendiri"); cap(c,"Ini pintu luar biasa",("luar","biasa"))
+a("a1","8111_6",f)
+def f(c): c.pin2("Kilang kita","Dah malam, masih kerja",0,3); cap(c,"masih berada di kilang",("kilang",))
+a("a2","8110_9",f)
+def f(c): c.mtag("Counter",0,3,icon="cabinet",top=330,small="Site Perak"); cap(c,"untuk site dekat Perak",("perak",))
+a("a3","8110_18",f)
+def f(c): c.glass("Pintu X-ray room",["Kalis radiasi","Custom kat kilang","Ada lead plumbum"],0,3,top=330,at=[.3,.4,.5],icons=[Q]*3); cap(c,"mesti ada lead plumbum",("lead","plumbum"))
+a("a4","8111_10",f)
+def f(c): c.stamp2("Big boss!",0,2,top=420,cls="y"); cap(c,"ini big boss kita",("big","boss"))
+a("a5","8110_60.5",f)
+def f(c): c.stamp2("Finishing<br>top notch",0,2,top=300,cls="g"); cap(c,"make sure finishing top notch",("finishing","top","notch"))
+a("a6","8110_63",f)
+def f(c): c.cta(0,3,1,1,1,[]); cap(c,"tekan button follow",("follow",))
+a("a7","8110_75",f)
+def f(c): c.hook21("Pasang di Alor Setar","PINTU X-RAY","3 SYARAT",0,3,icon="door",sub="Bukan boleh main pasang"); cap(c,"pemasangan pintu X-ray",("x-ray",))
+a("b1","8159_6",f)
+def f(c): c.mtag("Lebih tebal & berat",0,3,icon="layers",top=330); cap(c,"elak daripada kena radiasi",("radiasi",))
+a("b2","8159_12",f)
+def f(c): c.glass("3 syarat pintu X-ray",["Lead lebih 2.0mm","Lead di dua-dua belah","Saiz lebih 1200mm"],0,3,top=270,at=[.3,.4,.5],icons=[("1","n"),("2","n"),("3","n")]); cap(c,"lebih daripada 2.0mm",("20mm",))
+a("b3","8159_27",f)
+def f(c): c.pin2("Alor Setar","Handover minggu ni",0,3,top=330); cap(c,"this week kita akan handover",("handover",))
+a("b4","8159_48",f)
+def f(c): c.mtag("Pintu sliding",0,3,icon="door",top=330); c.stamp2("Siap!",0,2,top=520,cls="g"); cap(c,"memang cun-cun punya",("cun-cun",))
+a("b5","8159_54",f)
+def f(c): c.mtag("Kabinet casting area",0,3,icon="cabinet",top=330); cap(c,"casting dia pun dah cun-cun",("casting","cun-cun"))
+a("b6","tc_19.5",f)
+def f(c): c.comment_ask(0,3,'"Part 2"',1); cap(c,"komen nak tengok Part 2",("komen","part","2"))
+a("b7","8159_75",f)
+def f(c): c.cta(0,3,1,1,1,[]); cap(c,"button follow juga",("follow",))
+a("b8","8159_87",f)
+T="nak elak daripada kena radiasi"; H=("radiasi",)
+a("s1","8159_75",lambda c:cap(c,T,H))
+a("s2","8159_75",lambda c:cap(c,T,H),extra=".cv-p{background:none!important}.cv .w{font-size:64px!important;text-shadow:0 0 6px #000,0 5px 0 rgba(0,0,0,.55),0 0 26px rgba(0,0,0,.8);-webkit-text-stroke:0}")
+a("s3","8159_75",lambda c:cap(c,T,()),extra=".cv{top:1560px!important}.cv-p{background:none!important}.cv .w{font-weight:600!important;font-size:42px!important;margin:0 5px!important;text-shadow:0 2px 8px #000,0 0 14px rgba(0,0,0,.9)}")
+open(R+"shot.cjs","w").write("""const{chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
+for(const n of %s){await p.goto('file://%sm_'+n+'.html');await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:'%smk_'+n+'.png'})}await b.close()})()"""%(json.dumps(L),R,R))
+subprocess.run(["node",R+"shot.cjs"],check=True)

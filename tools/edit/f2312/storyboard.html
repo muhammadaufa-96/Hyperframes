@@ -27,24 +27,22 @@ label{display:block;cursor:pointer;font-weight:600}label input[type=radio]{width
 ol{padding-left:22px}li{margin-bottom:14px;max-width:72ch}
 textarea{width:100%;min-height:110px;font:500 16px Montserrat,system-ui,sans-serif;padding:12px;border-radius:12px;border:2px solid var(--mut);background:var(--bg);color:var(--ink)}
 #out{white-space:pre-wrap;background:var(--bg);padding:14px;border-radius:12px;margin-block:14px;user-select:all}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:22px 16px;margin-top:16px}.bgrid video{display:block;width:100%;aspect-ratio:9/16;background:#1c1613;border-radius:12px}.bgrid b{display:block;margin-top:10px;font-weight:800;font-size:17px}.bgrid small{display:block;font-size:14px}.bgrid input{width:22px;height:22px;accent-color:#d99a00;vertical-align:-5px;margin:10px 6px 0 0}
 </style></head><body>
 <header><h1>Pintu X-ray, dari kilang sampai klinik</h1>
-<p><span>Empat klip dalam folder 23/12 jadi dua video. Video 1 kau tunjuk pintu masa buat kat kilang. Video 2 pasukan kau pasang pintu tu di Alor Setar. Belum ada apa-apa yang diedit atau dirender. Pilih filter, subtitle dan bunyi, lepas tu hantar jawapan pada aku.</span></p>
+<p><span>Empat klip dalam folder 23/12 jadi dua video. Video 1 kau tunjuk pintu masa buat kat kilang. Video 2 pasukan kau pasang pintu tu di Alor Setar. B-roll animasi yang kau minta dah masuk, dan kau boleh mainkan contohnya di bawah. Dua video penuh belum diedit. Pilih filter, subtitle dan bunyi, lepas tu hantar jawapan pada aku.</span></p>
 <div class="strip"><img src="img/a1.jpg" alt="Hook video 1"><img src="img/a4.jpg" alt="Kad syarat video 1"><img src="img/b1.jpg" alt="Hook video 2"><img src="img/b3.jpg" alt="Kad tiga syarat video 2"></div></header>
 <section><h2>Video 1: Pintu kalis radiasi</h2><p class="meta">Lebih kurang 55 saat. Klip IMG_8110 dan IMG_8111.</p><div class="row" id="r1" tabindex="0" aria-label="Shot video 1"></div><div class="nav"><button data-r="r1" data-d="-1">Sebelum</button><button data-r="r1" data-d="1">Seterusnya</button></div></section>
 <section class="brown"><h2>Video 2: Pasang pintu X-ray</h2><p class="meta">Lebih kurang 65 saat. Klip IMG_8159, dengan TC_00025 sebagai b-roll.</p><div class="row" id="r2" tabindex="0" aria-label="Shot video 2"></div><div class="nav"><button data-r="r2" data-d="-1">Sebelum</button><button data-r="r2" data-d="1">Seterusnya</button></div></section>
+<section class="soft" id="broll"><h2>B-roll animasi</h2><p><span>Lima animasi ni aku lukis khas untuk topik pintu kau. Suara kau jalan terus masa animasi keluar. Contoh di bawah hanya ada SFX dan subtitle. Masa animasi nanti ikut tepat perkataan yang kau sebut. Buang tick kalau kau tak nak mana-mana.</span></p><div class="bgrid" id="bv"></div></section>
 <section><h2>Filter</h2><p><span>Aku cadang F1. Warna kayu dan kulit nampak betul, dan ini gred yang kita guna untuk video site 18/12. F3 nampak dramatik tapi klinik jadi gelap.</span></p><div class="opts f4" id="fl"></div></section>
 <section class="soft"><h2>Subtitle</h2><p><span>Semua guna font Montserrat, ayat ikut apa yang kau cakap. Aku cadang S1 sebab senang baca atas baju cerah dan dinding putih.</span></p><div class="opts f3" id="sb"></div></section>
 <section><h2>Bunyi</h2><p><span>Tekan untuk dengar. Volume dalam video lebih perlahan daripada sini supaya suara kau tetap jelas. Suara pun aku bersihkan sikit dan ratakan volume.</span></p><div class="sfx" id="sx"></div></section>
 <section class="soft"><h2>Yang aku perlukan dari kau</h2>
 <div class="line"><strong>SFX</strong><label><input type="radio" name="x" id="x1" value="Macam biasa" checked>Macam biasa</label><label><input type="radio" name="x" id="x2" value="Kurangkan">Kurangkan</label><label><input type="radio" name="x" id="x3" value="Tanpa SFX">Tanpa SFX</label></div>
 <div class="line"><strong>Muzik latar</strong><label><input type="radio" name="m" id="m1" value="Tak payah, aku letak sendiri" checked>Tak payah, aku letak sendiri</label><label><input type="radio" name="m" id="m2" value="Letak muzik perlahan">Letak muzik perlahan</label></div>
-<div class="line"><strong>Saiz pintu yang kau sebut</strong><label><input type="radio" name="z" id="z1" value="1200mm" checked>1200mm</label><label><input type="radio" name="z" id="z2" value="1205mm">1205mm</label><label><input type="radio" name="z" id="z3" value="Lain, aku tulis di bawah">Lain</label></div>
-<div class="line"><strong>Muka pekerja</strong><label><input type="radio" name="p" id="p1" value="Biar nampak" checked>Biar nampak</label><label><input type="radio" name="p" id="p2" value="Blur">Blur</label></div>
-<ol><li><strong>Nombor spec.</strong> Kau sebut lead plumbum lebih 2.0mm, ada di dua-dua belah, dan saiz pintu lebih 1200mm. Audio bahagian saiz tak berapa jelas. Semua ni jadi text besar, jadi tolong pastikan betul.</li>
-<li><strong>Handover "this week".</strong> Video 2 dirakam 20/12. Kalau kau post lepas minggu ni, bagitahu aku supaya ayat tu dipotong.</li>
-<li><strong>Alamat klinik.</strong> TC_00025 ada cop alamat penuh dan masa. Aku crop supaya tak nampak. Klip ni 720p, jadi aku guna sekejap saja.</li>
-<li><strong>"Big boss".</strong> Aku dengar kau panggil abang kemeja putih "big boss kita". Kalau salah, betulkan di bawah.</li></ol>
+<p><strong>Yang kau dah jawab:</strong></p><ul><li>Spec betul: lead lebih 2.0mm, dua-dua belah, saiz lebih 1200mm.</li><li>Video 2 dipost minggu ni, jadi ayat "this week" kekal.</li><li>Label "Big boss!" jadi.</li><li>Muka pekerja biar nampak.</li><li>Alamat klinik dalam TC_00025 aku crop supaya tak nampak.</li></ul>
+<p><strong>Tolong semak satu benda:</strong></p><ul><li>Dalam animasi "Dalam pintu ni", aku lukis susunan kayu, lead, rangka, lead, kayu. Kau hanya sebut lead ada di dua-dua belah. Bahagian rangka dan kayu tu aku agak. Kalau susunan sebenar lain, tulis di bawah.</li></ul>
 <p><label for="note">Ubah apa-apa? Tulis nombor shot, contohnya 1.3</label></p><textarea id="note" placeholder="1.3 buang, 2.1 tukar hook jadi..."></textarea>
 <div id="out"></div><button id="cp">Salin jawapan</button> <span id="ok" role="status"></span>
 <p style="margin-top:14px"><span>Lepas salin, paste dalam chat. Lepas kau confirm baru aku mula edit dan render.</span></p></section>
@@ -53,20 +51,22 @@ const $=i=>document.getElementById(i);
 const A=[["a1","0–4 s","Hook atas pintu","Ini pintu bukan sebarang pintu. Ini pintu luar biasa punya.","Whoosh, impact, sparkle"],
 ["a2","4–11 s","Kau di kilang waktu malam","Hari pun dah malam tapi kita masih berada di kilang lagi.","Whoosh pendek, pop"],
 ["a3","11–19 s","Counter dan barang untuk site","Ini counter, tak siap lagi. Kena siapkan untuk site dekat Perak.","Whoosh pendek, pop"],
-["a4","19–33 s","Tangan atas pintu, tick keluar satu-satu","Kalis radiasi, kita custom kat kilang untuk X-ray room. Mesti kena ada lead plumbum.","Ping setiap tick"],
-["a5","33–39 s","Zoom laju ke big boss","Nanti kita install untuk site di Alor Setar. Ini big boss kita.","Pop, impact"],
+["a4","19–33 s","Tangan atas pintu, tick keluar satu-satu","Kalis radiasi, kita custom kat kilang untuk X-ray room. Mesti kena ada lead plumbum.","Ping setiap tick","Dalam pintu ni"],
+["a5","33–39 s","Zoom laju ke big boss","Nanti kita install untuk site di Alor Setar. Ini big boss kita.","Pop, impact","Kilang ke Alor Setar"],
 ["a6","39–47 s","Kau semak barang","Kita tengah testing, nak make sure finishing kita top notch.","Pop, impact"],
 ["a7","47–55 s","Like, share, follow, lepas tu end card bangfasz","Jangan lupa tekan button follow.","Click, chime"]];
 const B=[["b1","0–4 s","Hook, pasukan tengah pasang pintu","Kali ni kita buat pemasangan pintu X-ray.","Whoosh, impact, sparkle"],
-["b2","4–11 s","Kau tunjuk pintu","Ketebalan dan berat dia berbeza, sebab ada lead plumbum untuk elak kena radiasi.","Whoosh pendek, pop"],
-["b3","11–28 s","Kau kira dengan jari, syarat keluar satu-satu","Lebih 2.0mm, dekat both sides, dan sizing melebihi 1200mm.","Ding setiap syarat"],
+["b2","4–11 s","Kau tunjuk pintu","Ketebalan dan berat dia berbeza, sebab ada lead plumbum untuk elak kena radiasi.","Whoosh pendek, pop","Tahan radiasi"],
+["b3","11–28 s","Kau kira dengan jari, syarat keluar satu-satu","Lebih 2.0mm, dekat both sides, dan sizing melebihi 1200mm.","Ding setiap syarat","3 syarat"],
 ["b4","28–35 s","Feature wall klinik di belakang","This week kita akan handover site dekat Alor Setar.","Whoosh pendek, pop"],
-["b5","35–42 s","Kau tolak pintu sliding","Pintu sliding pun dah siap geng, memang cun-cun punya.","Whoosh, impact"],
+["b5","35–42 s","Kau tolak pintu sliding","Pintu sliding pun dah siap geng, memang cun-cun punya.","Whoosh, impact","Pintu lukisan jadi betul"],
 ["b6","42–49 s","B-roll buka laci, potong laju ikut bunyi","Bahagian casting dia pun dah cun-cun.","Click setiap laci"],
 ["b7","49–57 s","Bubble komen menaip sendiri","Nak tengok hasil dia macam mana? Komen nak tengok Part 2.","Typing, ping"],
 ["b8","57–65 s","Like, share, follow, lepas tu end card bangfasz","Tekan button like and share, button follow juga.","Click, chime"]];
-const card=(n)=>(s,i)=>`<article class="shot"><img src="img/${s[0]}.jpg" alt="${s[2]}"><b>${n}.${i+1} · ${s[1]}</b><small>${s[2]}</small><q>${s[3]}</q><small>Bunyi: ${s[4]}</small></article>`;
+const card=(n)=>(s,i)=>`<article class="shot"><img src="img/${s[0]}.jpg" alt="${s[2]}"><b>${n}.${i+1} · ${s[1]}</b><small>${s[2]}</small><q>${s[3]}</q><small>Bunyi: ${s[4]}</small>${s[5]?`<small><strong>B-roll animasi: ${s[5]}</strong></small>`:''}</article>`;
 $('r1').innerHTML=A.map(card(1)).join('');$('r2').innerHTML=B.map(card(2)).join('');
+$('bv').innerHTML=[["a","Dalam pintu ni","1.4","Pintu terbuka jadi lapisan, lead plumbum menyala"],["r","Kilang ke Alor Setar","1.5","Lori bawa pintu dari kilang ke site"],["b","Tahan radiasi","2.2","Pintu biasa tembus, pintu lead tahan"],["c","3 syarat","2.3","Ukur 2.0mm, lead dua belah, saiz 1200mm"],["d","Pintu lukisan jadi betul","2.5","Pintu lukisan terbuka, keluar klip sebenar kau"]].map(b=>`<div><video src="vid/${b[0]}.mp4" poster="img/v${b[0]}.jpg" controls playsinline preload="none" aria-label="B-roll ${b[1]}"></video><b>${b[1]}</b><small>Shot ${b[2]}. ${b[3]}.</small><label><input type="checkbox" class="bk" id="bk-${b[0]}" value="${b[1]}" checked>Guna</label></div>`).join('');
+$('bv').addEventListener('play',e=>document.querySelectorAll('#bv video').forEach(x=>x!==e.target&&x.pause()),true);
 $('fl').innerHTML=[["F1","Bersih","Kontras dan warna naik sikit"],["F2","Hangat sinematik","Highlight kuning, bayang biru"],["F3","Gelap moody","Warna turun, tepi gelap"],["F0","Asal","Tanpa filter"]].map((f,i)=>{const k=f[0][1];return `<label><span class="pair"><img src="img/f${k}_8110_75.jpg" alt="${f[1]} di kilang"><img src="img/f${k}_8159_75.jpg" alt="${f[1]} di klinik"></span><input type="radio" name="f" id="f${k}" value="${f[0]} ${f[1]}" ${i?'':'checked'}>${f[0]} ${f[1]}<small>${f[2]}</small></label>`}).join('');
 $('sb').innerHTML=[["Kotak gelap","Yang biasa kita guna"],["Tanpa kotak","Lebih besar, ada bayang"],["Kecil macam filem","Satu ayat, rendah sikit"]].map((f,i)=>`<label><img src="img/s${i+1}.jpg" alt="Subtitle ${f[0]}"><input type="radio" name="s" id="s${i+1}" value="S${i+1} ${f[0]}" ${i?'':'checked'}>S${i+1} ${f[0]}<small>${f[1]}</small></label>`).join('');
 $('sx').innerHTML=[["whoosh","Whoosh","Hook masuk"],["impact-bass-1","Impact","Text hook jatuh"],["sparkle","Sparkle","Ayat kecil bawah hook"],["whoosh-short","Whoosh pendek","Tukar shot, label masuk"],["pop","Pop","Pin lokasi dan stamp"],["impact-bass-2","Impact rendah","Stamp Big boss, Siap"],["ping","Ping","Tick syarat video 1"],["gs-ding","Ding","3 syarat video 2"],["typing","Typing","Bubble komen"],["click","Click","Laci, like, share, follow"],["chime","Chime","End card"]].map(s=>`<div><button data-s="${s[0]}">${s[1]}</button><span>${s[2]}</span></div>`).join('');
@@ -75,7 +75,7 @@ const move=(r,d)=>{const w=r.firstElementChild.offsetWidth+16;r.scrollBy({left:d
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>move($(b.dataset.r),+b.dataset.d));
 ['r1','r2'].forEach(i=>$(i).onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();move($(i),d)}});
 const v=n=>document.querySelector(`input[name=${n}]:checked`).value;
-const upd=()=>{$('out').textContent=`Confirm storyboard 23/12\nFilter: ${v('f')}\nSubtitle: ${v('s')}\nSFX: ${v('x')}\nMuzik: ${v('m')}\nSaiz pintu: ${v('z')}\nMuka pekerja: ${v('p')}\nNota: ${$('note').value.trim()||'tiada'}`;$('ok').textContent=''};
+const upd=()=>{$('out').textContent=`Confirm storyboard 23/12\nFilter: ${v('f')}\nSubtitle: ${v('s')}\nSFX: ${v('x')}\nMuzik: ${v('m')}\nB-roll animasi: ${[...document.querySelectorAll('.bk:checked')].map(x=>x.value).join(', ')||'tak payah'}\nNota: ${$('note').value.trim()||'tiada'}`;$('ok').textContent=''};
 document.addEventListener('input',upd);upd();
 $('cp').onclick=()=>navigator.clipboard.writeText($('out').textContent).then(()=>$('ok').textContent='Dah salin',()=>$('ok').textContent='Tak boleh salin. Tekan lama pada text di atas.');
 }</script>

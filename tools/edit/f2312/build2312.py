@@ -89,8 +89,8 @@ def p():
     c.stamp2("Finishing<br>top notch", T("top") - 0.05, 2.2, top=300, cls="g")
     c.layers = c.layers[:-2]      # own sound for this one: magic whoosh in, big hit, reward tone, sparkle on "notch"
     top = T("top") - 0.05
-    c.sfx("mk/magic-whoosh", top - 0.45, 0.6, dur=1.3); c.sfx("impact-bass-1", top + 0.18, 0.6, dur=1.2)
-    c.sfx("mk/gs-win", top + 0.24, 0.4, dur=1.4); c.sfx("sparkle", T("notch") - 0.05, 0.4)
+    c.sfx("mk/magic-whoosh", top - 0.45, 0.5, dur=1.3); c.sfx("impact-bass-1", top + 0.18, 0.22, dur=1.2)
+    c.sfx("mk/gs-win", top + 0.24, 0.18, dur=1.4); c.sfx("sparkle", T("notch") - 0.05, 0.2)
     c.mtag("Terbaik untuk klien", T("terbaik") - 0.1, 2.0, icon="star", top=330)
     end = cut("like and")
     c.trans(end, "dip")

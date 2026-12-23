@@ -2,7 +2,7 @@
 a layers (what is inside the door) · b beam (radiation passes / stopped) · c specs (2.0mm, both sides, 1200mm)
 d slide (drawn sliding door opens onto the real clip) · r route (kilang -> Alor Setar)
 usage: python3 broll_anim.py [a b c d r]   -> compositions/v2312-br-<x>.html"""
-import sys
+import re, sys
 sys.path.insert(0, "/home/user/Hyperframes/tools/edit/f1112d")
 import kit1112 as k
 from kit1112 import V12, gen, Y, G, R
@@ -27,6 +27,8 @@ DEFS = """<defs>
 
 
 class B(V12):
+    HOST = None   # set by embed(): the scene goes into another composition instead of its own file
+
     def scene(self, kicker, title, svg, T):
         h = f'<div class="br-h"><small id="bk">{kicker}</small><b id="bt">{title}</b></div>' if title else ""
         self.layers.append(f'<section id="brs" class="clip" data-start="0" data-duration="{T}" data-track-index="1"><div class="br"><svg viewBox="0 0 1080 1920">{DEFS}{svg}</svg>{h}</div></section>')
@@ -51,6 +53,8 @@ class B(V12):
         self.captions_box(ws, hot)
 
     def done(self, x, title):
+        if B.HOST:
+            B.HOST(self, x); return
         self.write(f"{OUT}v2312-br-{x}.html", title)
 
 
@@ -59,8 +63,8 @@ def pill(i, x, y, text, w, col="#f5c22e", ink="#15171a"):
             f'<text x="{x}" y="{y + 13}" text-anchor="middle" font-size="38" style="fill:{ink}">{text}</text></g>')
 
 
-def a():
-    T = 7.0; c = B("v2312-br-a", T)
+def a(T=7.0):
+    c = B("v2312-br-a", T)
     X, YY, W, S, H = 392, 640, 300, 110, 500
     kinds = ["wd", "ld", "co", "ld", "wd"]
     side = {"wd": "#4a2f20", "ld": "#4a525a", "co": "#8a6b42"}
@@ -94,7 +98,7 @@ def a():
     c.j('tl.to("#brs svg", { keyframes: [{ x: -14 }, { x: 11 }, { x: -6 }, { x: 0 }], duration: 0.3 }, 5.75);')
     c.sfx("whoosh", 0.0, 0.4); c.sfx("whoosh-cinematic", 0.95, 0.4); c.sfx("pop", 2.55, 0.4); c.sfx("sparkle", 2.7, 0.35); c.sfx("pop", 3.85, 0.35)
     c.sfx("whoosh-short", 5.4, 0.35); c.sfx("impact-bass-1", 5.72, 0.5, dur=1.0)
-    c.cap([(0.3, 2.0, "Ada requirement daripada radiation"), (2.5, 1.6, "mesti kena ada lead plumbum"), (4.4, 1.4, "untuk pintu")], {"radiation", "lead", "plumbum"})
+    if not B.HOST: c.cap([(0.3, 2.0, "Ada requirement daripada radiation"), (2.5, 1.6, "mesti kena ada lead plumbum"), (4.4, 1.4, "untuk pintu")], {"radiation", "lead", "plumbum"})
     c.done("a", "23/12 b-roll: lapisan pintu X-ray")
 
 
@@ -102,13 +106,13 @@ def person(i, x, y):
     return f'<g id="{i}" fill="#cfc6b8"><circle cx="{x}" cy="{y - 92}" r="42"/><path d="M{x - 66} {y + 100}v-70a66 66 0 0 1 132 0v70z"/></g>'
 
 
-def b():
-    T = 6.0; c = B("v2312-br-b", T)
+def b(T=6.0):
+    c = B("v2312-br-b", T)
     def row(n, y, lead):
         tube = f'<g id="tb{n}"><rect x="70" y="{y - 74}" width="170" height="148" rx="26" fill="#e9e4da"/><circle cx="155" cy="{y}" r="44" fill="#15171a"/><circle cx="155" cy="{y}" r="24" fill="#f5c22e"/><path d="M240 {y - 46}h34v92h-34z" fill="#a9a294"/></g>'
         dr = f'<g id="dr{n}"><rect x="520" y="{y - 190}" width="64" height="380" rx="6" fill="url(#wd)"/><rect x="520" y="{y - 190}" width="64" height="380" fill="url(#gr)"/>' + (f'<rect x="506" y="{y - 190}" width="16" height="380" fill="url(#ld)"/><rect x="582" y="{y - 190}" width="16" height="380" fill="url(#ld)"/>' if lead else "") + "</g>"
         end = 504 if lead else 960
-        beams = f'<clipPath id="cp{n}"><rect x="280" y="{y - 200}" width="{end - 280}" height="400"/></clipPath><g clip-path="url(#cp{n})"><g id="bm{n}">' + "".join(f'<path d="M-540 {y + o}H1000" stroke="#ffd95a" stroke-width="13" stroke-linecap="round" stroke-dasharray="58 52"/>' for o in (-84, -28, 28, 84)) + "</g></g>"
+        beams = f'<clipPath id="cp{n}"><rect x="280" y="{y - 200}" width="{end - 280}" height="400"/></clipPath><g clip-path="url(#cp{n})"><g id="bm{n}">' + "".join(f'<path d="M-4600 {y + o}H1000" stroke="#ffd95a" stroke-width="13" stroke-linecap="round" stroke-dasharray="58 52"/>' for o in (-84, -28, 28, 84)) + "</g></g>"
         hit = "".join(f'<circle class="hit" cx="500" cy="{y + o}" r="20" fill="#fff3c0"/>' for o in (-84, -28, 28, 84)) if lead else f'<circle id="gw" cx="880" cy="{y}" r="160" fill="#ff3b3b" opacity="0"/>'
         return tube + (hit if not lead else "") + person(f"ps{n}", 880, y) + beams + dr + (hit if lead else "")
     s = row(1, 690, False) + row(2, 1075, True)
@@ -119,22 +123,22 @@ def b():
         c.ft(f"#tb{n}", "x: -300", "x: 0", 0.4, t - 0.2); c.ft(f"#dr{n}", "y: -60, opacity: 0", "y: 0, opacity: 1", 0.35, t, "back.out(1.6)")
         c.ft(f"#ps{n}", "opacity: 0, x: 60", "opacity: 1, x: 0", 0.3, t + 0.1)
         c.ft(f"#bm{n}", "opacity: 0", "opacity: 1", 0.15, t + 0.5)
-        c.ft(f"#bm{n}", "x: 0", f"x: {round((T - t) * 330)}", round(T - t, 2), t, "none")
+        c.ft(f"#bm{n}", "x: 0", "x: 3960", 12, t, "none")
     c.ft("#l1", "opacity: 0", "opacity: 1", 0.25, 0.6); c.ft("#l3", "opacity: 0", "opacity: 1", 0.25, 2.7)
     c.ft("#gw", "opacity: 0", "opacity: 0.4", 0.4, 1.3); c.j('tl.to("#ps1", { fill: "#ff8a7a", duration: 0.3 }, 1.3);')
     c.ft("#s1", "scale: 0, transformOrigin: '50% 50%'", "scale: 1", 0.3, 1.5, "back.out(2.6)")
     c.ft(".hit", "scale: 0.3, opacity: 0, transformOrigin: '50% 50%'", "scale: 1, opacity: 0.95", 0.12, 3.25)
-    c.j('tl.to(".hit", { scale: 0.45, opacity: 0.5, duration: 0.16, yoyo: true, repeat: 13, stagger: 0.04, ease: "sine.inOut" }, 3.4);')
+    c.j('tl.to(".hit", { scale: 0.45, opacity: 0.5, duration: 0.16, yoyo: true, repeat: 40, stagger: 0.04, ease: "sine.inOut" }, 3.4);')
     c.j('tl.to("#ps2", { fill: "#7fdcae", duration: 0.3 }, 3.6);')
     c.ft("#s2", "scale: 0, transformOrigin: '50% 50%'", "scale: 1", 0.3, 3.7, "back.out(2.6)")
     c.sfx("whoosh", 0.0, 0.4); c.sfx("whoosh-short", 0.95, 0.3); c.sfx("error", 1.5, 0.3)
     c.sfx("whoosh-short", 2.5, 0.35); c.sfx("impact-bass-2", 3.2, 0.45, dur=0.9); c.sfx("chime", 3.7, 0.4)
-    c.cap([(0.4, 1.9, "Ketebalan dan berat dia berbeza"), (2.6, 1.0, "sebab ada lead plumbum"), (4.0, 1.7, "untuk elak kena radiasi")], {"ketebalan", "lead", "plumbum", "radiasi"})
+    if not B.HOST: c.cap([(0.4, 1.9, "Ketebalan dan berat dia berbeza"), (2.6, 1.0, "sebab ada lead plumbum"), (4.0, 1.7, "untuk elak kena radiasi")], {"ketebalan", "lead", "plumbum", "radiasi"})
     c.done("b", "23/12 b-roll: radiasi tembus vs ditahan")
 
 
-def cc():
-    T = 10.0; c = B("v2312-br-c", T)
+def cc(T=10.0):
+    c = B("v2312-br-c", T)
     prog = "".join(f'<rect x="{300 + i * 165}" y="468" width="150" height="14" rx="7" fill="#fff" opacity=".2"/><rect id="g{i}" x="{300 + i * 165}" y="468" width="150" height="14" rx="7" fill="#f5c22e"/>' for i in range(3))
     # 1: caliper on the sheet
     s1 = ('<g id="s1"><rect x="497" y="800" width="86" height="400" fill="url(#ld)"/>'
@@ -165,12 +169,12 @@ def cc():
     c.sfx("whoosh", 0.0, 0.4); c.sfx("click", 1.2, 0.5); c.sfx("mk/gs-ding", 1.9, 0.35)
     c.sfx("whoosh-short", 3.1, 0.4); c.sfx("impact-bass-2", 4.45, 0.35, dur=0.6); c.sfx("impact-bass-2", 4.95, 0.35, dur=0.6); c.sfx("mk/gs-ding", 5.1, 0.35)
     c.sfx("whoosh-short", 6.3, 0.4); c.sfx("riser", 7.2, 0.2, dur=1.0); c.sfx("mk/gs-ding", 8.2, 0.35)
-    c.cap([(0.6, 2.2, "Ketebalan lebih daripada 2.0mm"), (3.6, 1.8, "Yang kedua, dekat both sides"), (6.7, 2.4, "Yang ketiga, sizing melebihi 1200mm")], {"20mm", "both", "sides", "1200mm"})
+    if not B.HOST: c.cap([(0.6, 2.2, "Ketebalan lebih daripada 2.0mm"), (3.6, 1.8, "Yang kedua, dekat both sides"), (6.7, 2.4, "Yang ketiga, sizing melebihi 1200mm")], {"20mm", "both", "sides", "1200mm"})
     c.done("c", "23/12 b-roll: 3 syarat pintu X-ray")
 
 
-def d():
-    T = 4.0; c = B("v2312-br-d", T)
+def d(T=4.0):
+    c = B("v2312-br-d", T)
     c.layers.append(f'<section id="ph" class="clip" data-start="0" data-duration="{T}" data-track-index="0"><img id="phi" src="../assets/footage/f2312/still_sliding.jpg" alt="" style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"></section>')
     def leaf(i, x, hx):
         return (f'<g id="{i}"><rect x="{x}" y="0" width="542" height="1920" fill="url(#wd)"/><rect x="{x}" y="0" width="542" height="1920" fill="url(#gr)"/>'
@@ -183,12 +187,12 @@ def d():
     c.ft("#phi", "scale: 1.18", "scale: 1", 2.2, 1.7)
     c.stamp2("Siap!", 2.45, 1.5, top=420, cls="g")
     c.sfx("typing", 0.1, 0.25, dur=0.9); c.sfx("click", 1.15, 0.5); c.sfx("whoosh-cinematic", 1.5, 0.5)
-    c.cap([(0.3, 1.8, "Pintu sliding pun dah siap"), (2.4, 1.3, "memang cun-cun punya")], {"sliding", "siap", "cun-cun"})
+    if not B.HOST: c.cap([(0.3, 1.8, "Pintu sliding pun dah siap"), (2.4, 1.3, "memang cun-cun punya")], {"sliding", "siap", "cun-cun"})
     c.done("d", "23/12 b-roll: pintu lukisan buka jadi pintu sebenar")
 
 
-def r():
-    T = 4.5; c = B("v2312-br-r", T)
+def r(T=4.5):
+    c = B("v2312-br-r", T)
     P = "M190 1090C190 860 480 1010 560 830S880 740 880 580"
     s = (f'<path d="{P}" stroke="#fff" stroke-opacity=".22" stroke-width="16" stroke-linecap="round" stroke-dasharray="2 34" fill="none"/><path id="rt" d="{P}" stroke="#f5c22e" stroke-width="16" stroke-linecap="round" fill="none"/>'
          '<circle cx="190" cy="1090" r="30" fill="#fff"/><g id="dst"><circle cx="880" cy="580" r="64" fill="#f5c22e" opacity=".3"/><circle cx="880" cy="580" r="32" fill="#f5c22e"/></g>'
@@ -202,11 +206,52 @@ def r():
     c.ft("#k2", "scale: 0, transformOrigin: '50% 50%'", "scale: 1", 0.35, 2.85, "back.out(2.4)")
     c.ft("#dst", "scale: 0.6, transformOrigin: '50% 50%'", "scale: 1.15", 0.4, 2.8, "back.out(3)")
     c.sfx("whoosh", 0.0, 0.4); c.sfx("pop", 0.3, 0.35); c.sfx("whoosh-cinematic", 0.8, 0.35); c.sfx("pop", 2.85, 0.45); c.sfx("chime", 2.95, 0.35)
-    c.cap([(0.4, 1.7, "Nanti kita akan install"), (2.5, 1.5, "untuk site di Alor Setar")], {"install", "alor", "setar"})
+    if not B.HOST: c.cap([(0.4, 1.7, "Nanti kita akan install"), (2.5, 1.5, "untuk site di Alor Setar")], {"install", "alor", "setar"})
     c.done("r", "23/12 b-roll: kilang ke Alor Setar")
 
 
+def embed(host, name, start, dur, anchors, mute=False):
+    """Put scene <name> into host at start..start+dur. anchors: (scene time, host time) pairs; every tween and sound start
+    is moved by the straight line between them, tween lengths stay as drawn."""
+    pts = sorted([(0.0, 0.0)] + [(a, t - start) for a, t in anchors])
+    def wp(t):
+        for (a0, b0), (a1, b1) in zip(pts, pts[1:]):
+            if t <= a1:
+                return b0 + (t - a0) * (b1 - b0) / (a1 - a0)
+        return pts[-1][1] + t - pts[-1][0]
+    pre = host.uid("ba") + "_"
+
+    def take(c, x):
+        c.layers = [l for l in c.layers if 'class="cv' not in l and 'id="ph"' not in l]   # d opens onto the host's own footage
+        c.js = [l for l in c.js if "#phi" not in l]
+        html = "\n".join(l for l in c.layers if not l.startswith("<audio"))
+        ids = set(re.findall(r'\bid="([^"]+)"', html))
+        html = re.sub(r'\bid="([^"]+)"', lambda m: f'id="{pre}{m[1]}"', html)
+        html = re.sub(r'url\(#([\w-]+)\)', lambda m: f'url(#{pre}{m[1]})', html)
+        html = re.sub(r'data-start="([\d.]+)" data-duration="([\d.]+)"', lambda m: (
+            f'data-start="{start:.3f}" data-duration="{dur:.3f}"' if float(m[1]) == 0 else
+            f'data-start="{start + wp(float(m[1])):.3f}" data-duration="{min(float(m[2]), dur - wp(float(m[1]))):.3f}"'), html)
+        host.layers.append(html)
+        js = []
+        for l in c.js:
+            l = re.sub(r'#([\w-]+)', lambda m: f"#{pre}{m[1]}" if m[1] in ids else m[0], l)
+            l = re.sub(r'getElementById\("([^"]+)"\)', lambda m: f'getElementById("{pre}{m[1]}")', l)
+            l = re.sub(r', ([\d.]+)\);$', lambda m: f", {wp(float(m[1])):.3f});", l) if l.startswith("tl.") else l
+            js.append(l)
+        host.js.append("tl.add((() => { const tl = gsap.timeline(); " + " ".join(js) + f" return tl; }})(), {start:.3f});")
+        for l in c.layers:
+            m = re.match(r'<audio id="[^"]+" src="\.\./assets/sfx/(.+?)\.mp3" data-start="([\d.]+)"(?: data-duration="([\d.]+)")? .*data-volume="([\d.]+)"', l)
+            if m and wp(float(m[2])) < dur - 0.05:
+                host.sfx(m[1], max(0, start + wp(float(m[2]))), float(m[4]) * 0.9, dur=float(m[3]) if m[3] else None)
+    B.HOST = staticmethod(take)
+    try:
+        F[name](dur)
+    finally:
+        B.HOST = None
+
+
+F = {"a": a, "b": b, "c": cc, "d": d, "r": r}
+
 if __name__ == "__main__":
-    F = {"a": a, "b": b, "c": cc, "d": d, "r": r}
     for x in sys.argv[1:] or F:
         F[x]()

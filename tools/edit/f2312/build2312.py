@@ -56,7 +56,7 @@ def p():
     cid = "v2312-pintu-radiasi"
     c, A, ws = k.base("p", cid, {})
     sub(ws, "masih balik di", "masih berada di"); sub(ws, "minut dia guys", "ni dia guys,"); sub(ws, "dah ada requirement", "ada requirement")
-    sub(ws, "spek", "specs"); sub(ws, "lid plumbum", "lead plumbum"); sub(ws, "itu saja", "itu saja,")
+    sub(ws, "spek", "specs"); sub(ws, "lid plumbum", "lead plumbum"); sub(ws, "itu saja", "itu saja,"); sub(ws, "sahabat aku", "support aku")
     retime(ws, "kerja", 24, 24.31, 24.9)
     tidy(ws)
     T = lambda tok, after=0.0: at(ws, tok, after)
@@ -87,13 +87,17 @@ def p():
     c.js.append(f'tl.set("#acam", {{ scale: 1 }}, {cut("sekarang"):.3f});')
     c.mtag("Tengah testing", T("testing") - 0.1, 2.2, icon="bolt", top=330)
     c.stamp2("Finishing<br>top notch", T("top") - 0.05, 2.2, top=300, cls="g")
+    c.layers = c.layers[:-2]      # own sound for this one: magic whoosh in, big hit, reward tone, sparkle on "notch"
+    top = T("top") - 0.05
+    c.sfx("mk/magic-whoosh", top - 0.45, 0.6, dur=1.3); c.sfx("impact-bass-1", top + 0.18, 0.6, dur=1.2)
+    c.sfx("mk/gs-win", top + 0.24, 0.4, dur=1.4); c.sfx("sparkle", T("notch") - 0.05, 0.4)
     c.mtag("Terbaik untuk klien", T("terbaik") - 0.1, 2.0, icon="star", top=330)
     end = cut("like and")
     c.trans(end, "dip")
     c.cta(end + 0.5, A - 0.2, t_like=T("like"), t_share=T("share"), t_follow=T("follow"), topics=[])
     breaks("p", ws, ("kalis", "untuk pintu", "kena siap", "untuk site"), [("ini", 2.3), ("kita", 30.3), ("ni", T("big") - 0.4), ("korang", 60), ("kalau", 60), ("dan", 62), ("see", 65)])
     hot = {"pintu", "luar", "biasa", "malam", "kilang", "supply", "install", "alor setar", "alorsetar", "perak", "counter", "kalis", "radiasi", "custom",
-           "x-ray", "radiation", "lead", "plumbum", "big", "boss", "testing", "top", "notch", "terbaik", "like", "share", "follow"}
+           "x-ray", "radiation", "lead", "plumbum", "big", "boss", "testing", "top", "notch", "terbaik", "like", "share", "follow", "support"}
     k.finish(c, "p", A, ws, hot, "23/12: Pintu kalis radiasi, custom dari kilang", cid)
 
 

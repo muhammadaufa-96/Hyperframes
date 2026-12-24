@@ -1,0 +1,485 @@
+{
+ "segments": [
+  {
+   "clip": "8398",
+   "src_in": 0.53333,
+   "src_out": 13.93333,
+   "out_in": 0.0,
+   "out_out": 13.4,
+   "label": "HOOK: nak makeover, still generate duit",
+   "f": [
+    16,
+    418
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 14.13333,
+   "src_out": 17.96667,
+   "out_in": 13.4,
+   "out_out": 17.2333,
+   "label": "di saat tengah renovasi, so macam",
+   "f": [
+    424,
+    539
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 18.43333,
+   "src_out": 19.3,
+   "out_in": 17.2333,
+   "out_out": 18.1,
+   "label": "mana nak buat",
+   "f": [
+    553,
+    579
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 19.9,
+   "src_out": 21.03333,
+   "out_in": 18.1,
+   "out_out": 19.2333,
+   "label": "dan yes",
+   "f": [
+    597,
+    631
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 21.36667,
+   "src_out": 22.1,
+   "out_in": 19.2333,
+   "out_out": 19.9667,
+   "label": "ni berlaku",
+   "f": [
+    641,
+    663
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 22.43333,
+   "src_out": 23.63333,
+   "out_in": 19.9667,
+   "out_out": 21.1667,
+   "label": "dekat aku",
+   "f": [
+    673,
+    709
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 24.26667,
+   "src_out": 26.43333,
+   "out_in": 21.1667,
+   "out_out": 23.3333,
+   "label": "yang mana klien",
+   "f": [
+    728,
+    793
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 26.53333,
+   "src_out": 28.36667,
+   "out_in": 23.3333,
+   "out_out": 25.1667,
+   "label": "request untuk",
+   "f": [
+    796,
+    851
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 28.4,
+   "src_out": 30.33333,
+   "out_in": 25.1667,
+   "out_out": 27.1,
+   "label": "teruskan beroperasi",
+   "f": [
+    852,
+    910
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 30.33333,
+   "src_out": 32.76667,
+   "out_in": 27.1,
+   "out_out": 29.5333,
+   "label": "sambil tu makeover juga, sebab",
+   "f": [
+    910,
+    983
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 33.0,
+   "src_out": 33.76667,
+   "out_in": 29.5333,
+   "out_out": 30.3,
+   "label": "apa",
+   "f": [
+    990,
+    1013
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 33.93333,
+   "src_out": 35.13333,
+   "out_in": 30.3,
+   "out_out": 31.5,
+   "label": "sebab bagi diorang",
+   "f": [
+    1018,
+    1054
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 35.4,
+   "src_out": 36.53333,
+   "out_in": 31.5,
+   "out_out": 32.6333,
+   "label": "kena tutup",
+   "f": [
+    1062,
+    1096
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 37.0,
+   "src_out": 38.13333,
+   "out_in": 32.6333,
+   "out_out": 33.7667,
+   "label": "4 minggu",
+   "f": [
+    1110,
+    1144
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 39.53333,
+   "src_out": 43.03333,
+   "out_in": 33.7667,
+   "out_out": 37.2667,
+   "label": "tempoh 4 minggu, rugi berpuluh ribu",
+   "f": [
+    1186,
+    1291
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 46.03333,
+   "src_out": 46.73333,
+   "out_in": 37.2667,
+   "out_out": 37.9667,
+   "label": "jadi",
+   "f": [
+    1381,
+    1402
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 47.53333,
+   "src_out": 48.8,
+   "out_in": 37.9667,
+   "out_out": 39.2333,
+   "label": "kita orang ambil",
+   "f": [
+    1426,
+    1464
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 49.33333,
+   "src_out": 50.5,
+   "out_in": 39.2333,
+   "out_out": 40.4,
+   "label": "challenge tu",
+   "f": [
+    1480,
+    1515
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 51.16667,
+   "src_out": 52.03333,
+   "out_in": 40.4,
+   "out_out": 41.2667,
+   "label": "make it happen",
+   "f": [
+    1535,
+    1561
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 52.23333,
+   "src_out": 54.13333,
+   "out_in": 41.2667,
+   "out_out": 43.1667,
+   "label": "lah dan dekat mana",
+   "f": [
+    1567,
+    1624
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 55.03333,
+   "src_out": 57.33333,
+   "out_in": 43.1667,
+   "out_out": 45.4667,
+   "label": "yang kita buat tu ni guys",
+   "f": [
+    1651,
+    1720
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 58.13333,
+   "src_out": 60.6,
+   "out_in": 45.4667,
+   "out_out": 47.9333,
+   "label": "antara kedai yang kita tengah makeover",
+   "f": [
+    1744,
+    1818
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 67.3,
+   "src_out": 69.16667,
+   "out_in": 47.9333,
+   "out_out": 49.8,
+   "label": "sambil tu terus beroperasi",
+   "f": [
+    2019,
+    2075
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 74.5,
+   "src_out": 76.16667,
+   "out_in": 49.8,
+   "out_out": 51.4667,
+   "label": "macam korang tengok",
+   "f": [
+    2235,
+    2285
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 76.4,
+   "src_out": 78.3,
+   "out_in": 51.4667,
+   "out_out": 53.3667,
+   "label": "inilah dia rupa sebelum",
+   "f": [
+    2292,
+    2349
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 78.46667,
+   "src_out": 79.3,
+   "out_in": 53.3667,
+   "out_out": 54.2,
+   "label": "so kita",
+   "f": [
+    2354,
+    2379
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 79.43333,
+   "src_out": 83.06667,
+   "out_in": 54.2,
+   "out_out": 57.8333,
+   "label": "cuba enhancekan",
+   "f": [
+    2383,
+    2492
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 83.53333,
+   "src_out": 84.9,
+   "out_in": 57.8333,
+   "out_out": 59.2,
+   "label": "cantik lebih menarik",
+   "f": [
+    2506,
+    2547
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 85.46667,
+   "src_out": 89.73333,
+   "out_in": 59.2,
+   "out_out": 63.4667,
+   "label": "persiapan 2027, inilah dia guys",
+   "f": [
+    2564,
+    2692
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 93.93333,
+   "src_out": 96.33333,
+   "out_in": 63.4667,
+   "out_out": 65.8667,
+   "label": "ini kita tempah",
+   "f": [
+    2818,
+    2890
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 96.56667,
+   "src_out": 97.4,
+   "out_in": 65.8667,
+   "out_out": 66.7,
+   "label": "custom",
+   "f": [
+    2897,
+    2922
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 97.6,
+   "src_out": 99.2,
+   "out_in": 66.7,
+   "out_out": 68.3,
+   "label": "kita tempah khas",
+   "f": [
+    2928,
+    2976
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 99.93333,
+   "src_out": 101.2,
+   "out_in": 68.3,
+   "out_out": 69.5667,
+   "label": "daripada China",
+   "f": [
+    2998,
+    3036
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 102.53333,
+   "src_out": 103.6,
+   "out_in": 69.5667,
+   "out_out": 70.6333,
+   "label": "ini pun sama",
+   "f": [
+    3076,
+    3108
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 104.9,
+   "src_out": 105.76667,
+   "out_in": 70.6333,
+   "out_out": 71.5,
+   "label": "material ni",
+   "f": [
+    3147,
+    3173
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 108.63333,
+   "src_out": 109.46667,
+   "out_in": 71.5,
+   "out_out": 72.3333,
+   "label": "so",
+   "f": [
+    3259,
+    3284
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 109.7,
+   "src_out": 112.53333,
+   "out_in": 72.3333,
+   "out_out": 75.1667,
+   "label": "nantikanlah video seterusnya",
+   "f": [
+    3291,
+    3376
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 113.03333,
+   "src_out": 115.76667,
+   "out_in": 75.1667,
+   "out_out": 77.9,
+   "label": "kalau nak tengok, komen nak",
+   "f": [
+    3391,
+    3473
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 116.0,
+   "src_out": 119.03333,
+   "out_in": 77.9,
+   "out_out": 80.9333,
+   "label": "button like",
+   "f": [
+    3480,
+    3571
+   ]
+  },
+  {
+   "clip": "8398",
+   "src_in": 119.23333,
+   "src_out": 124.13333,
+   "out_in": 80.9333,
+   "out_out": 85.8333,
+   "label": "follow, see you",
+   "f": [
+    3577,
+    3724
+   ]
+  }
+ ],
+ "duration": 85.8333
+}

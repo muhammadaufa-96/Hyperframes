@@ -9,9 +9,10 @@ cu.OUT = "/home/user/Hyperframes/assets/footage/f2412"
 A, B = "8398", "8401"
 L = {
 "m": (A, [
-    (0.50, 13.85, "HOOK: nak makeover, still generate duit"), (14.08, 17.90, "di saat tengah renovasi, so macam"), (18.50, 19.22, "mana nak buat"),
+    (0.50, 7.56, "HOOK: nak makeover"), (8.10, 10.44, "still generate duit"), (10.64, 11.64, "tak mengganggu"), (11.93, 13.58, "keselesaan pelanggan"),
+    (15.33, 17.72, "di saat tengah renovasi, so macam"), (18.50, 19.22, "mana nak buat"),
     (19.86, 21.03, "dan yes"), (21.40, 22.08, "ni berlaku"), (22.38, 23.56, "dekat aku"),
-    (24.30, 26.34, "yang mana klien"), (26.60, 28.28, "request untuk"), (28.42, 30.25, "teruskan beroperasi"), (30.40, 32.70, "sambil tu makeover juga, sebab"), (33.05, 33.70, "apa"),
+    (26.57, 28.05, "yang mana klien request"), (28.42, 30.25, "teruskan beroperasi"), (30.40, 32.70, "sambil tu makeover juga, sebab"), (33.05, 33.70, "apa"),
     (33.92, 35.05, "sebab bagi diorang"), (35.42, 36.48, "kena tutup"), (37.08, 38.10, "4 minggu"), (39.62, 42.95, "tempoh 4 minggu, rugi berpuluh ribu"),
     (46.10, 46.65, "jadi"), (47.55, 48.75, "kita orang ambil"), (49.32, 50.42, "challenge tu"), (51.12, 52.00, "make it happen"), (52.22, 54.08, "lah dan dekat mana"), (55.05, 57.32, "yang kita buat tu ni guys"),
     (58.10, 60.58, "antara kedai yang kita tengah makeover"), (67.22, 69.14, "sambil tu terus beroperasi"),

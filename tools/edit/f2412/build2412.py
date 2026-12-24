@@ -39,6 +39,27 @@ def breaks(ws, times):
         if i: ws[i - 1][2] = min(ws[i - 1][2], ws[i][1] - 0.46)
 
 
+def retime(ws):
+    """Video m was tightened after the first delivery: words.json and the times below stay on the first cut (segs_m_first.json); move them to the new one."""
+    old, new = (k.json.load(open(f"{k.W}/edit/segs_{x}.json"))["segments"] for x in ("m_first", "m"))
+    def N(t):
+        o = next((x for x in old if x["out_in"] <= t < x["out_out"]), old[-1]); v = o["src_in"] + t - o["out_in"]
+        for x in new:
+            if v < x["src_in"]: return x["out_in"]
+            if v < x["src_out"]: return x["out_in"] + v - x["src_in"]
+        return new[-1]["out_out"] + v - new[-1]["src_out"]
+    def O(v): return next(x["out_in"] + v - x["src_in"] for x in new if x["src_in"] <= v < x["src_out"])
+    src = {"di": (15.38, 15.50), "saat": (15.50, 15.78), "tengah": (15.92, 16.22), "renovasi": (16.35, 16.80), "nanti": (16.80, 17.10),     # the clean second takes
+           "yang": (26.65, 26.85), "mana": (26.85, 27.12), "klien": (27.14, 27.50), "request": (27.57, 27.97)}
+    for x in ws:
+        a = norm(x[0])
+        if a in src and (13.4 <= x[1] < 16.5 or 21.2 <= x[1] < 25.2): x[1], x[2] = O(src[a][0]), O(src[a][1])
+        elif a == "aku" and 13.1 < x[1] < 13.2: x[1], x[2] = O(13.32), O(13.62)
+        else: x[1], x[2] = N(x[1]), max(N(x[1]) + 0.06, N(x[2] - 0.002))
+    for a, b in zip(ws, ws[1:]): a[2] = min(a[2], b[1])
+    return N
+
+
 def m():
     cid = "v2412-makeover"
     c, A, ws = k.base("m", cid, {})
@@ -50,16 +71,17 @@ def m():
     put(ws, 71.71, 75.2, "So nantikanlah video seterusnya, macam mana hasil dia nanti."); put(ws, 75.30, 77.9, "Kalau nak tengok hasil dia, jangan lupa komen dekat bawah nak.")
     put(ws, 78.03, 78.2, "Dan"); put(ws, 80.74, 81.8, "Dan jom support aku dengan"); put(ws, 83.02, 83.85, "Itu saja."); put(ws, 85.30, 85.7, "Assalamualaikum.")
     put(ws, 20.0, 20.4, "berlaku")
-    T = lambda tok, after=0.0: at(ws, tok, after)
+    N = retime(ws)
+    T = lambda tok, after=0.0: at(ws, tok, N(after) - 0.02 if after else 0.0)
     cut = segs("m")
     c.camera21(punches=[(T("rugi", 35), 0.8), (T("challenge"), 0.8), (T("komen"), 0.9)], shakes=[])
 
     c.hook21("Kedai tak payah tutup lama", "MAKEOVER", "360 DARJAH", 0.0, 5.3, icon="hammer", sub="Duit tetap masuk")
-    c.mtag("Masih generate duit", T("still") - 0.1, 2.3, icon="bolt", top=330)
+    c.mtag("Masih generate duit", T("still") - 0.1, min(2.3, T("tak", 9.9) - T("still") - 0.15), icon="bolt", top=330)
     c.mtag("Pelanggan tetap selesa", T("tak", 9.9) - 0.1, 3.0, icon="heart", top=330)
     q = cut("mana nak buat")
     c.stamp2("Macam mana?", T("macam", 16.4) - 0.05, 1.75, top=330, cls="y")
-    c.mtag("Request klien", T("klien", 22) - 0.1, T("teruskan") - T("klien", 22) - 0.1, icon="chat", top=330, small="Jangan tutup lama")
+    c.mtag("Request klien", cut("yang mana klien") + 0.05, T("teruskan") - cut("yang mana klien") - 0.1, icon="chat", top=330, small="Jangan tutup lama")
     c.mtag("Reno waktu malam", T("teruskan") + 0.1, cut("sebab bagi") - T("teruskan") - 0.35, icon="hammer", top=330, small="Lepas tutup")
 
     t0, t1 = cut("kena tutup"), cut("jadi")
@@ -87,7 +109,7 @@ def m():
     c.comment_ask(ask + 0.15, end - 0.15, "nak", T("komen") - 0.1)
     c.trans(end, "dip")
     c.cta(end + 0.5, A - 0.2, t_like=T("like"), t_share=T("support"), t_follow=T("follow"), topics=[])
-    breaks(ws, [0.72, 2.3, 3.4, 5.62, 7.57, 9.48, 13.4, 16.5, 17.38, 18.14, 21.27, 25.25, 27.1, 29.29, 30.26, 31.6, 32.58, 33.9, 35.07, 35.95, 37.5, 39.98, 42.3, 43.2, 44.86, 45.56, 47.93, 49.8, 51.65, 53.29, 55.96, 58.34, 59.14, 61.66, 63.46, 66.77, 69.7, 71.71, 73.3, 75.3, 75.8, 76.4, 78.03, 79.7, 80.06, 80.74, 81.6, 83.02, 84.0, 85.3])
+    breaks(ws, [N(x) for x in [0.72, 2.3, 3.4, 5.62, 7.57, 9.48, 13.4, 16.5, 17.38, 18.14, 21.27, 25.25, 27.1, 29.29, 30.26, 31.6, 32.58, 33.9, 35.07, 35.95, 37.5, 39.98, 42.3, 43.2, 44.86, 45.56, 47.93, 49.8, 51.65, 53.29, 55.96, 58.34, 59.14, 61.66, 63.46, 66.77, 69.7, 71.71, 73.3, 75.3, 75.8, 76.4, 78.03, 79.7, 80.06, 80.74, 81.6, 83.02, 84.0, 85.3]])
     hot = {"makeover", "360", "darjah", "cantik", "generate", "duit", "keselesaan", "pelanggan", "klien", "request", "beroperasi", "4", "minggu", "rugi", "berpuluh", "ribu", "ringgit",
            "challenge", "happen", "enhancekan", "menarik", "2027", "tahunbaru", "tahun baru", "custom", "khas", "china", "seterusnya", "komen", "nak.", "like", "support", "follow"}
     k.finish(c, "m", A, ws, hot, "24/12: Makeover kedai 360 darjah tanpa tutup lama", cid)

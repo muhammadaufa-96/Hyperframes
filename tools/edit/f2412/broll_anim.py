@@ -59,9 +59,9 @@ def c_(T=5.0):
 
 def v(T=5.0):
     c = B("v2412-br-v", T)
-    c.scene("Brek-Laju", "Dari design ke site", "", T)
+    c.scene("Kedai klien", "Dari design ke site", "", T)
     box = "left:60px;top:470px;width:960px;height:760px;border-radius:28px"
-    c.layers.append(f'<section id="vv" class="clip" data-start="0" data-duration="{T}" data-track-index="2"><div class="ph" id="vb" style="{box}"><img id="i1" src="{A}r_logo.jpg" alt=""><div id="w2" style="position:absolute;inset:0;clip-path:inset(0 100% 0 0)"><img id="i2" src="{A}st_logo.jpg" alt="" style="object-position:50% 48%"></div>'
+    c.layers.append(f'<section id="vv" class="clip" data-start="0" data-duration="{T}" data-track-index="2"><div class="ph" id="vb" style="{box}"><img id="i1" src="{A}r_logo_b.jpg" alt=""><div id="w2" style="position:absolute;inset:0;clip-path:inset(0 100% 0 0)"><img id="i2" src="{A}st_logo_b.jpg" alt="" style="object-position:50% 48%"></div>'
                     '<div id="ln" style="position:absolute;top:0;bottom:0;left:-5px;width:10px;background:#f5c22e"></div></div>'
                     f'<svg viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:1080px;height:1920px">{pill("t1", 230, 535, "Design 3D", 270, "#fff")}{pill("t2", 830, 535, "Kat site", 230)}</svg></section>')
     c.ft("#vb", "y: 120, opacity: 0", "y: 0, opacity: 1", 0.45, 0.1, "power4.out"); c.ft("#i1", "scale: 1.12", "scale: 1", 2.4, 0.1, "none"); c.ft("#i2", "scale: 1.14", "scale: 1.02", 3, 2, "none")

@@ -1,5 +1,5 @@
 """24/12: animated b-roll for the two Brek-Laju makeover videos.
-k four weeks closed, loss counts to RM20,000 · c panels ship China -> Seri Permaisuri · v 3D design wipes to the real wall
+k four weeks closed, ringgit notes fly off, loss is 'puluhan ribu' · c panels ship China -> Seri Permaisuri · v 3D design wipes to the real wall
 m red panels drop in one by one, then the real wall.   usage: python3 broll_anim.py [k c v m]"""
 import sys
 sys.path.insert(0, "/home/user/Hyperframes/tools/edit/f2312")
@@ -23,18 +23,21 @@ def k(T=6.0):
         y = 540 + w * 122
         g += f'<g id="w{w}"><text x="120" y="{y + 66}" font-size="34">Minggu {w + 1}</text>' + "".join(f'<rect x="{318 + d * 94}" y="{y}" width="82" height="100" rx="12" fill="#f6f2e6"/><rect x="{318 + d * 94}" y="{y}" width="82" height="24" rx="8" fill="#c9372c"/>' for d in range(7)) + "</g>"
         g += "".join(f'<path class="x x{w}" d="M{340 + d * 94} {y + 40}l38 42m0-42l-38 42" stroke="#c9372c" stroke-width="10" stroke-linecap="round"/>' for d in range(7))
-    g += '<text x="540" y="1120" text-anchor="middle" font-size="42">Boleh rugi</text><text id="rm" x="540" y="1235" text-anchor="middle" font-size="118" style="fill:#f5c22e">RM20,000</text>'
+    g += '<text id="r0" x="540" y="1110" text-anchor="middle" font-size="42">Boleh rugi</text><text id="rm" x="540" y="1215" text-anchor="middle" font-size="104" style="fill:#f5c22e">PULUHAN RIBU</text>'
+    g += "".join(f'<g class="nt n{i // 2}"><g transform="translate({170 + i * 106} 1120) rotate({(-9, 7, -4, 10)[i % 4]})"><rect x="-62" y="-36" width="124" height="72" rx="8" fill="#2f8f5b"/><rect x="-52" y="-26" width="104" height="52" rx="5" fill="none" stroke="#cfeedd" stroke-width="4"/><text y="13" text-anchor="middle" font-size="34">RM</text></g></g>' for i in range(8))
     c.scene("Kalau kena tutup", "4 minggu", g, T)
     for w in range(4):
         c.ft(f"#w{w}", "x: 80, opacity: 0", "x: 0, opacity: 1", 0.3, 0.3 + w * 0.1)
         c.ft(f".x{w}", "scale: 0, transformOrigin: '50% 50%'", "scale: 1", 0.16, 1.1 + w * 0.55, "back.out(2)")
         c.sfx("click", 1.1 + w * 0.55, 0.5)
-    c.j('const or = { v: 0 }, er = document.getElementById("rm");')
-    c.j('tl.fromTo(or, { v: 0 }, { v: 20000, duration: 2.4, ease: "power1.in", onUpdate: () => { er.textContent = "RM" + Math.round(or.v / 100) * 100 / 1000 >= 1 ? "RM" + (Math.round(or.v / 100) * 100).toLocaleString("en-US") : "RM0"; } }, 1.1);'.replace('"RM" + Math.round(or.v / 100) * 100 / 1000 >= 1 ? "RM" + (Math.round(or.v / 100) * 100).toLocaleString("en-US") : "RM0"', '"RM" + (Math.round(or.v / 100) * 100).toLocaleString("en-US")'))
-    c.ft("#rm", "scale: 1.35, transformOrigin: '50% 50%'", "scale: 1", 0.3, 3.5, "back.out(3)")
+    c.ft(".nt", "scale: 0, transformOrigin: '50% 50%'", "scale: 1", 0.25, 0.6, "back.out(2)")
+    for w in range(4):
+        c.j(f'tl.to(".n{w}", {{ y: -1500, rotation: {(-40, 35, -30, 45)[w]}, duration: 0.55, stagger: 0.08, ease: "power2.in" }}, {1.2 + w * 0.55:.2f});'); c.sfx("whoosh-short", 1.35 + w * 0.55, 0.25)
+    c.ft("#r0", "opacity: 0", "opacity: 1", 0.15, 3.4)
+    c.ft("#rm", "scale: 1.7, opacity: 0, transformOrigin: '50% 50%'", "scale: 1, opacity: 1", 0.28, 3.4, "back.out(2)")
     c.sfx("whoosh", 0, 0.4); c.sfx("riser", 1.1, 0.2, dur=2.4); c.sfx("impact-bass-1", 3.5, 0.45, dur=1.2)
-    if not B.HOST: c.cap([(0.4, 1.0, "Kalau kena tutup"), (1.9, 0.9, "4 minggu"), (3.1, 0.7, "boleh rugi"), (3.9, 0.9, "RM20,000")], {"tutup", "4", "minggu", "rugi", "rm20000", "rm20,000"})
-    fin(c, "k", "24/12 b-roll: tutup 4 minggu, rugi RM20,000")
+    if not B.HOST: c.cap([(0.4, 1.0, "Kalau kena tutup"), (1.9, 0.9, "4 minggu"), (3.1, 0.7, "boleh rugi"), (3.9, 1.3, "berpuluh ribu ringgit")], {"tutup", "4", "minggu", "rugi", "berpuluh", "ribu", "ringgit"})
+    fin(c, "k", "24/12 b-roll: tutup 4 minggu, rugi puluhan ribu")
 
 
 def c_(T=5.0):

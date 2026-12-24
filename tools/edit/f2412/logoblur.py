@@ -62,7 +62,7 @@ def matte(im, clean=False):
     return cv2.resize(a.astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR)
 
 
-def blur(im, boxes, person=None):
+def blur(im, boxes, person=None, red=True):
     if not boxes: return im
     m = np.zeros((H, W), np.float32)
     for x0, y0, x1, y1 in boxes:
@@ -76,6 +76,7 @@ def blur(im, boxes, person=None):
         h = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); lit = cv2.inRange(h, (0, 205, 90), (36, 255, 255)) | cv2.inRange(h, (168, 205, 90), (180, 255, 255))
         lit |= cv2.inRange(h, (0, 160, 50), (5, 255, 255)) | cv2.inRange(h, (171, 160, 50), (180, 255, 255))      # the red flag in shade
         lit = cv2.dilate(cv2.morphologyEx(lit, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8)), np.ones((41, 41), np.uint8))
+        if not red: lit[cv2.erode((person > .5).astype(np.uint8), np.ones((61, 61), np.uint8)) > 0] = 0      # his glasses mirror the red wall here: keep the middle of the face
         person = person * (1 - cv2.GaussianBlur(lit, (0, 0), 5).astype(np.float32) / 255)
         m = m * (1 - np.clip((person - .35) / .4, 0, 1))[..., None]
     return (im * (1 - m) + s * m).astype(np.uint8)
@@ -98,7 +99,7 @@ if __name__ == "__main__":
     while True:
         ok, im = cap.read()
         if not ok: break
-        if f in U or last is None: last = (blur(im, P[f], matte(im, clip == "8398" and 3250 < f < 3370 and (752 if 3318 < f < 3338 else 690))) if P.get(f)      # clean: big logo right above his hair, no hands up there
+        if f in U or last is None: last = (blur(im, P[f], matte(im, clip == "8398" and 3250 < f < 3370 and (752 if 3318 < f < 3338 else 690)), not (clip == "8401" and 1640 < f < 1766)) if P.get(f)      # clean: big logo right above his hair, no hands up there
                               else im).tobytes()      # frames the edit never uses just hold
         ff.stdin.write(last); f += 1
     ff.stdin.close(); ff.wait(); print(clip, f, "frames", sum(1 for b in P.values() if b), "blurred")

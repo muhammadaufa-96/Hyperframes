@@ -54,7 +54,7 @@ def matte(im, clean=False):
     _s = _s or ort.InferenceSession(MOD, providers=["CPUExecutionProvider"], sess_options=SO)
     x = cv2.cvtColor(cv2.resize(im, (288, 512), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB).astype(np.float32) / 127.5 - 1
     a = _s.run(None, {"input": x.transpose(2, 0, 1)[None]})[0][0, 0]
-    if clean: a = a * cv2.dilate(cv2.morphologyEx((a > .5).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (45, 45))), np.ones((5, 5), np.uint8))
+    if clean: a[:int(a.shape[0] * clean / 1920)] = 0; a = a * cv2.dilate(cv2.morphologyEx((a > .5).astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (45, 45))), np.ones((5, 5), np.uint8))
     n, lab, st, _ = cv2.connectedComponentsWithStats((a > .5).astype(np.uint8))
     if n < 2: return np.zeros((H, W), np.float32)
     i = 1 + st[1:, 4].argmax()
@@ -74,6 +74,7 @@ def blur(im, boxes, person=None):
     m = np.clip(m * 1.6, 0, 1)
     if person is not None:      # the matte sometimes swallows a sign touching his hair or hand: pure red/yellow is never skin
         h = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); lit = cv2.inRange(h, (0, 205, 90), (36, 255, 255)) | cv2.inRange(h, (168, 205, 90), (180, 255, 255))
+        lit |= cv2.inRange(h, (0, 160, 50), (5, 255, 255)) | cv2.inRange(h, (171, 160, 50), (180, 255, 255))      # the red flag in shade
         lit = cv2.dilate(cv2.morphologyEx(lit, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8)), np.ones((41, 41), np.uint8))
         person = person * (1 - cv2.GaussianBlur(lit, (0, 0), 5).astype(np.float32) / 255)
         m = m * (1 - np.clip((person - .35) / .4, 0, 1))[..., None]
@@ -97,7 +98,7 @@ if __name__ == "__main__":
     while True:
         ok, im = cap.read()
         if not ok: break
-        if f in U or last is None: last = (blur(im, P[f], matte(im, clip == "8398" and 3250 < f < 3370)) if P.get(f)      # clean: big logo right above his hair, no hands up there
+        if f in U or last is None: last = (blur(im, P[f], matte(im, clip == "8398" and 3250 < f < 3370 and (752 if 3318 < f < 3338 else 690))) if P.get(f)      # clean: big logo right above his hair, no hands up there
                               else im).tobytes()      # frames the edit never uses just hold
         ff.stdin.write(last); f += 1
     ff.stdin.close(); ff.wait(); print(clip, f, "frames", sum(1 for b in P.values() if b), "blurred")

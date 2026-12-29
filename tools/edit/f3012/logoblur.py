@@ -83,6 +83,15 @@ def blur(im, boxes, person=None, red=True):
     return (im * (1 - m) + s * m).astype(np.uint8)
 
 
+def shade(im):
+    """His face against the light at 8500 f2186-2340: the matte finds nothing there, but he is far darker than the banners. Dark blob joined to his shirt/hair -> 1."""
+    v = cv2.GaussianBlur(im.max(2), (0, 0), 3)
+    d = cv2.morphologyEx((v < 118).astype(np.uint8), cv2.MORPH_OPEN, np.ones((9, 9), np.uint8)); d = cv2.morphologyEx(d, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61, 61)))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(d)
+    d = (lab == 1 + st[1:, 4].argmax()).astype(np.uint8)
+    return cv2.GaussianBlur(cv2.dilate(d, np.ones((9, 9), np.uint8)).astype(np.float32), (0, 0), 3)
+
+
 def used(clip):
     return {f for w in "nb" for x in json.load(open(f"{R}edit/segs_{w}.json"))["segments"] if x["clip"] == clip for f in range(x["f"][0], x["f"][1])}
 
@@ -99,7 +108,7 @@ if __name__ == "__main__":
     while True:
         ok, im = cap.read()
         if not ok: break
-        if f in U or last is None: last = (blur(im, P[f], matte(im, False), False) if P.get(f)      # clean: big logo right above his hair, no hands up there
+        if f in U or last is None: last = (blur(im, P[f], shade(im) if clip == '8500' and 2186 <= f <= 2340 else matte(im, False), False) if P.get(f)      # clean: big logo right above his hair, no hands up there
                               else im).tobytes()      # frames the edit never uses just hold
         ff.stdin.write(last); f += 1
     ff.stdin.close(); ff.wait(); print(clip, f, "frames", sum(1 for b in P.values() if b), "blurred")

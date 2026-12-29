@@ -29,6 +29,23 @@ for w, (clip, x) in L.items():
     cu.CUTS[w] = [(clip, *y) for y in x]
 cu.DROPS.clear()
 
+def render(w, segs):
+    """Hook and the rest in two passes: the hook comes from later in the clip, and select only plays in file order."""
+    c = L[w][0]; h = 2; tmp = f"{W}/cut/v_{w}"; parts = []
+    ff = ["ffmpeg", "-nostdin", "-v", "error", "-y"]
+    for n, p in enumerate((segs[:h], segs[h:])):
+        a0 = p[0]["f"][0]      # seek to the first piece, then count frames from there; pictures come from the blurred copy (logoblur.py)
+        f = "[0:v]select='" + "+".join(f"between(n,{x['f'][0] - a0},{x['f'][1] - a0 - 1})" for x in p) + "',setpts=N/30/TB[v]"      # one select, no branches: 38 trims queue frames until memory runs out
+        subprocess.run([*ff, "-ss", f"{a0 / 30:.5f}", "-i", f"{W}/sdr/{c}_b.mp4", "-filter_complex", f, "-map", "[v]", "-r", "30", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-g", "30", "-keyint_min", "30",
+                        "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", f"{tmp}_{n}.mp4"], check=True)
+        parts.append(f"file '{tmp}_{n}.mp4'")
+    open(f"{tmp}.txt", "w").write("\n".join(parts))
+    f = ";".join(f"[1:a]atrim=start_sample={x['f'][0] * 1600}:end_sample={x['f'][1] * 1600},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={(x['f'][1] - x['f'][0]) / 30 - 0.03:.4f}:d=0.03[a{i}]" for i, x in enumerate(segs))
+    f += ";" + "".join(f"[a{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=0:a=1[a]"
+    subprocess.run([*ff, "-f", "concat", "-safe", "0", "-i", f"{tmp}.txt", "-i", f"{W}/audio/{c}_clean.wav", "-filter_complex", f, "-map", "0:v", "-map", "[a]", "-c:v", "copy",
+                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", f"{cu.OUT}/aroll_{w}.mp4"], check=True)
+
+
 if __name__ == "__main__":
     for w in [x for x in sys.argv[1:] if x in L] or L:
         segs, dur = c23.frames(cu.segs_for(w)[0])
@@ -38,6 +55,4 @@ if __name__ == "__main__":
             f = "".join(f"[0]atrim={x['src_in']}:{x['src_out']},asetpts=N/SR/TB[a{i}];" for i, x in enumerate(segs))
             subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f"{W}/audio/{L[w][0]}_clean.wav", "-filter_complex", f + "".join(f"[a{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=0:a=1", "-ar", "16000", f"{W}/wav/aroll_{w}.wav"], check=True)
         if "--hq" in sys.argv:
-            real = subprocess.run      # pictures come from the blurred copy (logoblur.py)
-            subprocess.run = lambda a, **k: real([x.replace(f"/sdr/{L[w][0]}.mp4", f"/sdr/{L[w][0]}_b.mp4") if isinstance(x, str) else x for x in a], **k)
-            print(c23.render(w, segs)); subprocess.run = real
+            render(w, segs)

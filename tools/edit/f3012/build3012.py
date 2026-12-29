@@ -91,12 +91,15 @@ def n():
 def b():
     cid = "v3012-bos-pandai"
     c, A, ws = k.base("b", cid, {})
-    put(ws, 4.13, 4.75, "Kata CEO"); put(ws, 4.93, 5.5, "bisnes"); put(ws, 10.07, 10.55, "wiring"); put(ws, 31.66, 32.0, "bahagian"); put(ws, 33.25, 33.65, "carpenter"); put(ws, 36.0, 38.70, "wireman buat. Kalau")
-    put(ws, 38.74, 39.95, "partition ke,"); put(ws, 44.43, 44.90, "ahlinya."); put(ws, 57.45, 57.9, "Dia punya"); put(ws, 68.81, 69.3, "Changgang."); put(ws, 85.78, 86.5, "makeover"); put(ws, 93.80, 94.3, "klien")
+    put(ws, 4.13, 4.75, "Kata CEO"); put(ws, 4.93, 5.5, "bisnes"); put(ws, 10.07, 10.55, "wiring"); put(ws, 31.66, 32.0, "bahagian"); put(ws, 33.25, 33.65, "carpenter")
+    put(ws, 44.43, 44.90, "ahlinya."); put(ws, 57.45, 57.9, "Dia punya"); put(ws, 68.81, 69.3, "Changgang."); put(ws, 85.78, 86.5, "makeover"); put(ws, 93.80, 94.3, "klien")
     put(ws, 101.34, 102.8, "berpuluh ribu ringgit."); put(ws, 110.71, 111.7, "carpenter pula"); put(ws, 105.38, 105.6, "untuk") ; put(ws, 104.96, 105.3, "decide") ; put(ws, 104.60, 104.9, "cuba")
     ws[:] = [x for x in ws if not 71.5 < x[1] < 73.9]      # "ini siling baru, eh" (he points at the old ceiling) was cut after words.json was made
-    N = lambda t: t - 2.333 if t > 73 else t
+    N = lambda t: t - 4.933 if t > 73 else t - 2.6 if t > 38.7 else t      # -2.6: his stumble on "orang wiring, wiring, orang" was cut after words.json was made
+    i, j = (next(n for n, x in enumerate(ws) if x[1] > t) for t in (35.2, 40.0))
     for x in ws: x[1], x[2] = N(x[1]), N(x[2])
+    ws[i:j] = [["suruh", 34.85, 35.18], ["orang", 35.18, 35.5], ["wireman", 35.52, 35.98], ["buat.", 36.04, 36.42], ["Partition,", 36.53, 37.3]]
+    put(ws, N(55.9), N(56.15), "hasil")
     cut = segs("b"); T = lambda tok, after=0.0: at(ws, tok, N(after))
     c.camera21(punches=[(T("barai"), 0.6), (T("tahu", 23), 0.8), (T("mahir"), 0.8), (T("ahlinya"), 0.8), (T("cabaran"), 0.9), (T("betul"), 0.8)], shakes=[])
     e0 = cut("kata CEO")
@@ -119,8 +122,8 @@ def b():
     c.mtag("Serah pada ahlinya", s0 + 0.25, T("tapi", 44) - s0 - 0.3, icon="check", top=330)
     p0 = cut("setiap pekerja")
     c.mtag("Tahu cara kerja", T("ketua") - 0.1, T("berapa") - T("ketua"), icon="wrench", top=330, small="Ketua kena")
-    c.mtag("Tahu berapa lama", T("berapa") - 0.05, T("rasa", 55) - T("berapa") - 0.15, icon="clock", top=330)
-    c.mtag("Rasa tangan berbeza", T("rasa", 55), T("finishing") - T("rasa", 55) - 0.15, icon="hammer", top=330, small="Pace lain")
+    c.mtag("Tahu berapa lama", T("berapa") - 0.05, T("hasil", 55) - T("berapa") - 0.15, icon="clock", top=330)
+    c.mtag("Hasil tangan berbeza", T("hasil", 55), T("finishing") - T("hasil", 55) - 0.15, icon="hammer", top=330, small="Pace lain")
     l0 = cut("kemahiran")
     c.mtag("Finishing pun berbeza", T("finishing"), l0 - T("finishing") - 0.05, icon="layers", top=330)
     m0 = T("contoh", 64)
@@ -147,7 +150,7 @@ def b():
     c.stamp2("Betul tak?", T("betul") - 0.15, o0 - T("betul") - 0.0, top=330, cls="y", shake=False)
     c.trans(o0, "dip")
     c.cta(o0 + 1.0, A - 0.15, t_like=T("like"), t_share=T("share"), t_follow=T("follow"), topics=[])
-    breaks(ws, [N(x) for x in [1.69, 2.61, 4.13, 6.56, 7.26, 9.17, 10.59, 11.16, 12.17, 13.39, 14.08, 15.84, 16.77, 17.27, 19.93, 20.91, 21.95, 23.01, 24.37, 25.13, 27.03, 28.57, 29.15, 29.93, 31.37, 32.42, 34.17, 35.25, 37.75, 38.74, 40.12, 40.53, 42.35, 43.68, 44.92, 45.73, 46.89, 48.09, 50.12, 50.8, 51.92, 53.18, 54.25, 55.97, 57.45, 58.45, 59.59, 60.77, 62.29, 63.64, 64.95, 66.32, 67.88, 68.59, 69.73, 70.96, 73.98, 74.87, 77.27, 78.59, 79.47, 80.26, 81.91, 82.71, 83.75, 84.63, 85.52, 87.29, 89.67, 90.72, 92.37, 93.46, 94.84, 95.8, 97.88, 99.45, 100.34, 101.34, 103.11, 105.65, 107.17, 109.2, 110.24, 111.9, 112.24, 112.73, 114.93, 117.36, 118.39, 119.24, 120.7, 121.75]])
+    breaks(ws, [N(x) for x in [1.69, 2.61, 4.13, 6.56, 7.26, 9.17, 10.59, 11.16, 12.17, 13.39, 14.08, 15.84, 16.77, 17.27, 19.93, 20.91, 21.95, 23.01, 24.37, 25.13, 27.03, 28.57, 29.15, 29.93, 31.37, 32.42, 34.17, 34.85, 35.52, 39.13, 40.12, 40.53, 42.35, 43.68, 44.92, 45.73, 46.89, 48.09, 50.12, 50.8, 51.92, 53.18, 54.25, 55.97, 57.45, 58.45, 59.59, 60.77, 62.29, 63.64, 64.95, 66.32, 67.88, 68.59, 69.73, 70.96, 73.98, 74.87, 77.27, 78.59, 79.47, 80.26, 81.91, 82.71, 83.75, 84.63, 85.52, 87.29, 89.67, 90.72, 92.37, 93.46, 94.84, 95.8, 97.88, 99.45, 100.34, 101.34, 103.11, 105.65, 107.17, 109.2, 110.24, 111.9, 112.24, 112.73, 114.93, 117.36, 118.39, 119.24, 120.7, 121.75]])
     hot = {"pandai", "cakap", "barai", "ceo", "renovation", "semua", "wiring", "bos", "tak", "perlu", "tahu", "halus", "cantik", "mahir", "carpenter", "wireman", "partition", "siling", "selayaknya", "ahlinya", "ketua", "tempoh", "berbeza", "berbeza-beza", "pace", "finishing", "kemahiran", "leader", "bukit", "changgang", "baru", "lama", "cabut", "lantai", "cabaran", "makeover", "operasi", "3", "hari", "merana", "bising", "rugi", "berpuluh", "ribu", "ringgit", "terbaik", "like", "share", "follow"}
     k.finish(c, "b", A, ws, hot, "30/12: Bos renovation kena pandai semua benda?", cid)
 

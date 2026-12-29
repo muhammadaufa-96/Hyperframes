@@ -20,7 +20,7 @@ L = {
     (8.98, 10.68, "HOOK: ini tak pandai cakap je"), (10.82, 13.36, "suruh buat kerja barai"),
     (3.52, 5.74, "kata CEO business renovation"), (5.94, 7.93, "kena pandai semua benda"), (8.32, 8.80, "kan"), (13.68, 14.18, "haa"), (14.46, 16.85, "suruh buat wiring"), (16.98, 18.20, "so macam mana tu"),
     (26.20, 28.78, "adakah kita kata owner"), (29.18, 31.82, "ataupun bos ni"), (32.20, 33.44, "jawapan"), (33.86, 35.05, "aku adalah"), (35.34, 39.25, "tak perlu pandai semua"), (40.47, 41.06, "jadi"), (41.17, 42.41, "hasil-hasil kerja"), (43.48, 47.76, "yang lebih halus"),
-    (50.24, 52.86, "bahagian kayu"), (53.08, 59.00, "wiring, wireman"), (59.04, 61.66, "ceiling"), (63.08, 72.15, "serahkan kepada ahlinya"), (72.25, 73.80, "setiap pekerja"), (73.88, 81.15, "rasa tangan berbeza"),
+    (50.24, 52.86, "bahagian kayu"), (53.08, 54.14, "wiring, wireman"), (56.31, 57.62, "orang wireman buat"), (58.02, 59.00, "partition"), (59.04, 61.66, "ceiling"), (63.08, 72.15, "serahkan kepada ahlinya"), (72.25, 73.80, "setiap pekerja"), (73.88, 81.15, "hasil tangan berbeza"),
     (81.20, 84.20, "kemahiran leader"), (84.30, 88.15, "setiap ketua, contoh aku"), (88.78, 92.76, "bukit changgang"), (96.25, 99.18, "ini siling lama"), (99.34, 101.30, "ganti baru"), (101.48, 103.66, "lantai juga"),
     (103.94, 107.86, "luar pun, cabaran"), (112.05, 124.40, "makeover, tak ganggu operasi"), (125.00, 126.52, "klien bising"), (126.58, 129.66, "rugi"), (129.76, 134.26, "bagi yang terbaik"), (134.34, 136.55, "adakah benda ni"), (136.84, 140.25, "nak serah kepada carpenter"),
     (140.42, 144.68, "itu saja perkongsian"), (145.00, 148.24, "like share follow"), (149.52, 151.30, "see you")]),

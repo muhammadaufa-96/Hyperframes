@@ -4,8 +4,8 @@ W = "/home/user/Hyperframes/f3112"
 C = [(11.50, 17.60, "HOOK aku pun tak sangka"), (1.34, 3.72, "2026 tahun transisi"), (4.14, 4.86, "untuk aku"), (5.18, 7.58, "banyak perkara berlaku"), (8.16, 9.42, "pada tahun 2026 ni"),
      (17.76, 18.12, "dan"), (18.46, 20.30, "satu kata"), (20.84, 28.18, "Alhamdulillah, terima kasih Tuhan"), (28.18, 34.08, "2027 lebih baik"), (34.36, 36.52, "terus sukses"),
      (38.40, 46.10, "menutup tirai, Perak"), (48.15, 48.90, "sekarang ni"), (50.15, 51.15, "tengah buat kaunter"), (62.05, 63.50, "dan dekat sini"), (69.70, 73.08, "custom meja bulat"), (73.70, 81.10, "site Cheras Permaisuri, meja makan"),
-     (85.25, 86.80, "ini adalah"), (87.38, 90.60, "sinki klinik Perak"), (96.12, 97.10, "insyaAllah"), (98.32, 101.12, "2027 fly lebih jauh"),
-     (116.42, 118.72, "akhir kata"), (119.60, 120.44, "kepada siapa yang"), (120.66, 124.44, "tengok, aku doakan 2027"), (124.62, 125.56, "maju ke hadapan"), (126.05, 126.44, "terus"), (127.26, 129.66, "tercapai azam"), (130.40, 138.60, "doakan aku dan tim"), (138.60, 140.22, "itu sahaja"), (140.46, 145.70, "see you in 2027")]
+     (85.25, 86.80, "ini adalah"), (87.38, 90.60, "sinki klinik Perak"), (96.12, 97.10, "insyaAllah"), (98.32, 101.32, "2027 fly lebih jauh"),
+     (116.90, 118.72, "akhir kata"), (119.60, 120.44, "kepada siapa yang"), (120.66, 124.44, "tengok, aku doakan 2027"), (124.62, 125.56, "maju ke hadapan"), (126.05, 126.44, "terus"), (127.26, 129.66, "tercapai azam"), (130.40, 138.60, "doakan aku dan tim"), (138.60, 140.22, "itu sahaja"), (140.46, 145.70, "see you in 2027")]
 F = [(round(a * 30), round(b * 30), n) for a, b, n in C]
 if __name__ == "__main__":
     t = 0

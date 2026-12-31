@@ -8,3 +8,6 @@ for c in 8542; do
   if [ "$1" = audio ]; then $PY ../tools/edit/f2412/denoise.py wav/$c.wav wav/${c}_dn.wav $M 26 && ffmpeg -nostdin -v error -y -i wav/${c}_dn.wav -af "$V" -ar 48000 -ac 1 audio/${c}_clean.wav && ffmpeg -nostdin -v error -y -i audio/${c}_clean.wav -ar 16000 -ac 1 wav/${c}_c16.wav && echo "audio $c"
   else ffmpeg -nostdin -v error -y -i raw/IMG_$c.MOV -map 0:v:0 -an -vf "$VF" -c:v libx264 -crf 16 -preset veryfast -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 sdr/$c.mp4 && echo "sdr $c"; fi
 done
+# workshop 47.0-63.8 s: machine noise sits only 13 dB under his voice, so pull it down between words
+[ "$1" = audio ] && { ffmpeg -nostdin -v error -y -i audio/8542_clean.wav -af "agate=threshold=0.115:ratio=5:range=0.12:attack=6:release=140:knee=4:enable='between(t,47,63.8)'" -ar 48000 -ac 1 audio/8542_gate.wav; }
+true

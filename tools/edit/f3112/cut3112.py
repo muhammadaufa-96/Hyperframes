@@ -19,3 +19,27 @@ if __name__ == "__main__":
             subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f"{W}/sdr/8542.mp4", "-an", "-vf", "select='" + "+".join(f"between(n,{a},{b - 1})" for a, b, _ in p) + "',setpts=N/30/TB,scale=540:-2,drawtext=text='DRAF':fontsize=26:fontcolor=white@0.8:x=w-tw-20:y=20", "-r", "30", "-c:v", "libx264", "-crf", "27", "-preset", "veryfast", "-pix_fmt", "yuv420p", f"{W}/edit/d{k}.mp4"], check=True); P.append(f"file 'd{k}.mp4'")
         open(f"{W}/edit/d.txt", "w").write("\n".join(P))
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{W}/edit/d.txt", "-i", f"{W}/wav/draf.wav", "-i", "/home/user/Hyperframes/assets/footage/f3112/music.wav", "-filter_complex", "[2:a]aformat=channel_layouts=stereo,volume=-7dB[m];[1:a]aformat=channel_layouts=stereo,asplit[a][k];[m][k]sidechaincompress=threshold=0.05:ratio=3:attack=30:release=600[d];[a][d]amix=2:normalize=0,alimiter=limit=0.85:level=0[o]", "-map", "0:v", "-map", "[o]", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", f"{W}/pg/vid/draf.mp4"], check=True)
+
+
+def segs():
+    t = 0; S = []
+    for a, b, n in F: S.append(dict(clip="8542", f=[a, b], src_in=a / 30, src_out=b / 30, out_in=round(t / 30, 4), out_out=round((t + b - a) / 30, 4), label=n)); t += b - a
+    json.dump({"segments": S, "duration": round(t / 30, 4)}, open(f"{W}/edit/segs_e.json", "w"), indent=1); return S
+
+
+def hq(src="8542_b"):
+    """Hook pass + rest pass (select plays in file order only), then the cleaned voice."""
+    import os
+    o = "/home/user/Hyperframes/assets/footage/f3112"; os.makedirs(o, exist_ok=True); S = segs(); P = []
+    ff = ["ffmpeg", "-nostdin", "-v", "error", "-y"]
+    for k, p in enumerate((S[:1], S[1:])):
+        a0 = p[0]["f"][0]
+        subprocess.run([*ff, "-ss", f"{a0 / 30:.5f}", "-i", f"{W}/sdr/{src}.mp4", "-an", "-vf", "select='" + "+".join(f"between(n,{x['f'][0] - a0},{x['f'][1] - a0 - 1})" for x in p) + "',setpts=N/30/TB", "-r", "30", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-g", "30", "-keyint_min", "30",
+                        "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", f"{W}/edit/h{k}.mp4"], check=True); P.append(f"file 'h{k}.mp4'")
+    open(f"{W}/edit/h.txt", "w").write("\n".join(P))
+    subprocess.run([*ff, "-f", "concat", "-safe", "0", "-i", f"{W}/edit/h.txt", "-i", f"{W}/wav/draf.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", f"{o}/aroll_e.mp4"], check=True)
+    subprocess.run([*ff, "-sseof", "-0.1", "-i", f"{o}/aroll_e.mp4", "-update", "1", "-q:v", "2", f"{o}/last_e.jpg"], check=True)
+
+
+if "--segs" in sys.argv: segs()
+if "--hq" in sys.argv: hq()

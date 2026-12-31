@@ -55,9 +55,9 @@ def main():
     c.trans(e0, "zoom")
     # 1. corporate -> down -> back up
     p0, p1, p2, p3 = T("tahun", 7) - 0.4, T("dan", 9), 10.46, T("dan", 12.9) - 0.02
-    fulls(c, [("corp1", p0), ("corp2", p0 + 0.75), ("corp3", p0 + 1.5), ("down", p1), ("up1", p2), ("up2", p2 + 0.8), ("up3", p2 + 1.6)], p3)
-    c.mtag("Bisnes corporate", p0 + 0.05, p1 - p0 - 0.05, icon="star", top=330, small="Awal 2026")
-    c.mtag("Bisnes tu down", p1 + 0.05, p2 - p1 - 0.05, icon="x", top=330); c.sfx("impact-bass-2", p1 + 0.1, 0.35, dur=1.0)
+    fulls(c, [("corp1", p0), ("corp2", p0 + 0.45), ("corp3", p0 + 0.9), ("down", p1), ("up1", p2), ("up2", p2 + 0.8), ("up3", p2 + 1.6)], p3)
+    c.mtag("JV bisnes down teruk", p0 + 0.92, p1 - p0 - 0.92, icon="x", top=330, small="Awal 2026")
+    c.mtag("Kerugian 7 angka", p1 + 0.05, p2 - p1 - 0.05, icon="x", top=330); c.sfx("impact-bass-2", p1 + 0.1, 0.35, dur=1.0)
     c.mtag("Aku bangkit semula", p2 + 0.05, 1.5, icon="bolt", top=330)
     c.mtag("Fokus kepakaran aku", p2 + 1.6, p3 - p2 - 1.62, icon="hammer", top=330)
     # 2. alhamdulillah + the year in prints

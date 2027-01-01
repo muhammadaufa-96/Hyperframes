@@ -136,7 +136,7 @@ def places(T=10.0):
     ic = {"k": lambda x, y: f'<path d="M{x - 11} {y - 34}H{x + 11}V{y - 11}H{x + 34}V{y + 11}H{x + 11}V{y + 34}H{x - 11}V{y + 11}H{x - 34}V{y - 11}H{x - 11}Z" fill="{RD}"/>',
           "s": lambda x, y: f'<path d="M{x} {y - 36}Q{x + 26} {y} {x} {y + 30}Q{x - 26} {y} {x} {y - 36}Z" fill="{GR}"/><path d="M{x - 38} {y - 8}Q{x - 30} {y + 30} {x} {y + 30}Q{x + 30} {y + 30} {x + 38} {y - 8}Q{x + 14} {y} {x} {y + 30}Q{x - 14} {y} {x - 38} {y - 8}Z" fill="#3aa667"/>',
           "b": lambda x, y: f'<path d="M{x - 28} {y - 12}H{x + 28}L{x + 34} {y + 34}H{x - 34}Z" fill="#c05a86"/><path d="M{x - 14} {y - 8}V{y - 22}a14 14 0 0 1 28 0V{y - 8}" stroke="#c05a86" stroke-width="7" fill="none"/>'}
-    s = (shop("s1", 540, 600, "#d98a63", "Klinik", ic["k"](540, 538)) + shop("s2", 290, 1000, "#3aa667", "Spa", ic["s"](290, 938)) + shop("s3", 790, 1000, "#c05a86", "Butik", ic["b"](790, 938)))
+    s = '<g transform="translate(97 86) scale(.82)">' + (shop("s1", 540, 600, "#d98a63", "Klinik", ic["k"](540, 538)) + shop("s2", 290, 1000, "#3aa667", "Spa", ic["s"](290, 938)) + shop("s3", 790, 1000, "#c05a86", "Butik", ic["b"](790, 938))) + "</g>"
     c.scene("Nak renovate?", "Kita boleh bantu", s, T)
     for n, t in ((1, 0.4), (2, 6.0), (3, 7.4)):
         c.ft(f"#s{n}", "scale: 0, transformOrigin: '50% 100%'", "scale: 1", 0.4, t, "back.out(1.9)"); pop(c, f"#s{n}t", t + .2); c.sfx("pop", t, 0.4)
